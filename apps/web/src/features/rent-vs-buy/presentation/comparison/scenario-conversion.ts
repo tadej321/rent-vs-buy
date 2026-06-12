@@ -3,7 +3,6 @@ import type { InputsFormValues } from '../inputs/form-shape';
 import { buildBuyParameters } from '../engine-input/build-buy-parameters';
 import { buildRentParameters } from '../engine-input/build-rent-parameters';
 import { buildFormDefaults, formToInputs } from '../inputs/form-shape';
-import { STATIC_DEFAULTS } from '../engine-input/defaults';
 
 const fracToPct = (frac: number): number => frac * 100;
 
@@ -138,7 +137,3 @@ export function buildResolvedFormDefaults(ref: ReferenceData): InputsFormValues 
     compareVisible: base.compareVisible,
   };
 }
-
-// Sanity ref to keep tree-shaker happy when STATIC_DEFAULTS isn't otherwise
-// referenced from this file.
-void STATIC_DEFAULTS;

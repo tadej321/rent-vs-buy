@@ -12,12 +12,12 @@ export function useComparisonResult(inputs: ScenarioInputs, referenceData: Refer
   return useMemo(() => {
     const buy = buildBuyParameters(inputs, referenceData);
     const rent = buildRentParameters(inputs, referenceData);
-    const horizonYears = inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears;
+    const years = inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears;
 
     return runComparison({
       buy,
       rent,
-      horizon: { years: horizonYears },
+      years,
       discountRate: buy.discountRate,
     });
   }, [inputs, referenceData]);

@@ -17,6 +17,7 @@ export default defineConfig({
       ),
       '@rent-vs-buy/types': path.resolve(__dirname, 'packages/types/src/index.ts'),
       'server-only': path.resolve(__dirname, 'tests/server-only-shim.ts'),
+      '@': path.resolve(__dirname, 'apps/web/src'),
     },
   },
 });

@@ -1,56 +1,59 @@
 import type { PropertyType, ReferenceData, SIRegion } from '@rent-vs-buy/types';
+import {
+  DEFAULT_BUY_PARAMETERS,
+  DEFAULT_RENT_PARAMETERS,
+  DEFAULT_HORIZON_YEARS,
+  DEFAULT_DISCOUNT_RATE,
+} from '@rent-vs-buy/calculations';
 
-// Out-of-the-box defaults, kept aligned with the pre-refactor
-// DEFAULT_BUY_PARAMETERS / DEFAULT_RENT_PARAMETERS in
-// application/run-buy-projection.ts and run-rent-projection.ts.
-// Percent values are stored as percents (e.g. 20 = 20 %); fractions in
-// BuyParameters / RentParameters are produced by the build-* functions.
+const fracToPct = (f: number) => f * 100;
+
+// Percent-convention defaults for form placeholder values.
+// All values are derived from the canonical package defaults — keep no independent numbers here.
 export const STATIC_DEFAULTS = {
-  purchasePrice: 220_000,
-  monthlyRentBase: 800,
-  holdingPeriodYears: 30,
-  usableArea: 60,
-  buildingAge: 30,
-  downPaymentPct: 20,
+  purchasePrice: DEFAULT_BUY_PARAMETERS.purchasePrice,
+  monthlyRentBase: DEFAULT_RENT_PARAMETERS.monthlyRentBase,
+  holdingPeriodYears: DEFAULT_HORIZON_YEARS,
+  usableArea: DEFAULT_BUY_PARAMETERS.usableArea,
+  buildingAge: DEFAULT_BUY_PARAMETERS.buildingAge,
+  downPaymentPct: fracToPct(DEFAULT_BUY_PARAMETERS.downPaymentPct),
 
-  loanTermYears: 20,
-  loanOriginationFeePct: 0.5,
-  mortgageInsuranceMonthly: 0,
-  initialFurnishing: 0,
+  loanTermYears: DEFAULT_BUY_PARAMETERS.loanTermYears,
+  loanOriginationFeePct: fracToPct(DEFAULT_BUY_PARAMETERS.loanOriginationFeePct),
+  mortgageInsuranceMonthly: DEFAULT_BUY_PARAMETERS.mortgageInsuranceMonthly,
+  initialFurnishing: DEFAULT_BUY_PARAMETERS.initialFurnishing,
 
-  agentCommissionBuyPct: 2,
-  appraisalFee: 250,
-  legalFees: 300,
-  notaryFee: 600,
-  landRegistryFee: 100,
+  agentCommissionBuyPct: fracToPct(DEFAULT_BUY_PARAMETERS.agentCommissionBuyPct),
+  appraisalFee: DEFAULT_BUY_PARAMETERS.appraisalFee,
+  legalFees: DEFAULT_BUY_PARAMETERS.legalFees,
+  notaryFee: DEFAULT_BUY_PARAMETERS.notaryFee,
+  landRegistryFee: DEFAULT_BUY_PARAMETERS.landRegistryFee,
 
-  monthlyUtilities: 120,
-  upravnikMonthlyFee: 30,
-  homeInsurancePct: 0.15,
+  monthlyUtilities: DEFAULT_BUY_PARAMETERS.monthlyUtilities,
+  upravnikMonthlyFee: DEFAULT_BUY_PARAMETERS.upravnikMonthlyFee,
+  homeInsurancePct: fracToPct(DEFAULT_BUY_PARAMETERS.homeInsurancePct),
 
-  agentCommissionSellPct: 2,
-  earlyRepaymentFeePct: 1,
-  saleNotaryAndRegistryFee: 500,
-  nuszPointValueGrowthRate: 2,
-  discountRate: 4,
-  additionalYearlyInvestment: 0,
-  additionalInvestmentStartYear: 1,
+  agentCommissionSellPct: fracToPct(DEFAULT_BUY_PARAMETERS.agentCommissionSellPct),
+  earlyRepaymentFeePct: fracToPct(DEFAULT_BUY_PARAMETERS.earlyRepaymentFeePct),
+  saleNotaryAndRegistryFee: DEFAULT_BUY_PARAMETERS.saleNotaryAndRegistryFee,
+  nuszPointValueGrowthRate: fracToPct(DEFAULT_BUY_PARAMETERS.nuszPointValueGrowthRate),
+  discountRate: fracToPct(DEFAULT_DISCOUNT_RATE),
+  additionalYearlyInvestment: DEFAULT_BUY_PARAMETERS.additionalYearlyInvestment,
+  additionalInvestmentStartYear: DEFAULT_BUY_PARAMETERS.additionalInvestmentStartYear,
 
   // rent side
-  securityDepositMonths: 2,
-  agencyFeeTenantMonths: 1,
-  moveInOneTimeCosts: 200,
-  furnishingsInitial: 0,
-  monthlyOperatingCosts: 50,
-  monthlyIndividualUtilities: 130,
-  annualMinorMaintenance: 100,
-  assumedMoveFrequencyYears: 5,
-  movingCostPerMove: 500,
-  expectedDamageDeductionPct: 0,
+  securityDepositMonths: DEFAULT_RENT_PARAMETERS.securityDepositMonths,
+  agencyFeeTenantMonths: DEFAULT_RENT_PARAMETERS.agencyFeeTenantMonths,
+  moveInOneTimeCosts: DEFAULT_RENT_PARAMETERS.moveInOneTimeCosts,
+  furnishingsInitial: DEFAULT_RENT_PARAMETERS.furnishingsInitial,
+  monthlyOperatingCosts: DEFAULT_RENT_PARAMETERS.monthlyOperatingCosts,
+  monthlyIndividualUtilities: DEFAULT_RENT_PARAMETERS.monthlyIndividualUtilities,
+  annualMinorMaintenance: DEFAULT_RENT_PARAMETERS.annualMinorMaintenance,
+  assumedMoveFrequencyYears: DEFAULT_RENT_PARAMETERS.assumedMoveFrequencyYears,
+  movingCostPerMove: DEFAULT_RENT_PARAMETERS.movingCostPerMove,
+  expectedDamageDeductionPct: fracToPct(DEFAULT_RENT_PARAMETERS.expectedDamageDeductionPct),
 
-  // Fallback municipality when nothing in URL — slug, matching the
-  // reference-data municipality keys.
-  defaultMunicipalityId: 'ljubljana',
+  defaultMunicipalityId: DEFAULT_BUY_PARAMETERS.municipalityId,
 } as const;
 
 // Price growth uses the stable regional house-price-index average, not the
@@ -79,8 +82,6 @@ export function isNewBuildType(t: PropertyType | undefined): boolean {
   return t === 'apartment_new' || t === 'house_new';
 }
 
-// The resale counterpart of a property type. A new build that is no longer
-// age 0 is a contradiction, so editing its age switches it to resale.
 export function resaleVariantOf(t: PropertyType): PropertyType {
   if (t === 'apartment_new') return 'apartment_resale';
   if (t === 'house_new') return 'house_resale';
