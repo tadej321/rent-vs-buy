@@ -38,6 +38,28 @@ export type {
 export type { ComparisonScenario, SavedPreset } from './comparison-scenario';
 export { SAVED_PRESET_SCHEMA_VERSION } from './comparison-scenario';
 
+export type {
+  BuyPurchaseBreakdown,
+  BuyMortgageBreakdown,
+  BuyRecurringBreakdown,
+  BuyStatutoryBreakdown,
+  BuyTerminalBreakdown,
+  BuyProjectionYear,
+  BuyProjectionResult,
+} from './projections/buy';
+
+export type {
+  RentMoveInBreakdown,
+  RentPaymentBreakdown,
+  RentRecurringBreakdown,
+  RentChurnBreakdown,
+  RentTerminalBreakdown,
+  RentProjectionYear,
+  RentProjectionResult,
+} from './projections/rent';
+
+export type { InvestmentTranche, InvestmentTaxBreakdown } from './projections/investment';
+
 export {
   mortgageRatesIngestionSchema,
   parseMortgageRatesIngestion,
