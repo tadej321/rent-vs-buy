@@ -1,10 +1,5 @@
-/**
- * Parity: runComparison (new, in apps/web application layer) ≡ DefaultComparisonCalculator.compute (old engine).
- * Every ComparisonResult field must match to 6 decimal places.
- */
 import { describe, it, expect } from 'vitest';
 import { runComparison } from '@/features/rent-vs-buy/application/run-comparison';
-import { DefaultComparisonCalculator } from '@rent-vs-buy/comparison-engine';
 import type { BuyParameters, RentParameters } from '@rent-vs-buy/types';
 
 const buyParams = (overrides: Partial<BuyParameters> = {}): BuyParameters => ({
@@ -78,111 +73,159 @@ const rentParams = (overrides: Partial<RentParameters> = {}): RentParameters => 
   ...overrides,
 });
 
-type Scenario = { label: string; buy: BuyParameters; rent: RentParameters; years: number };
-
-const SCENARIOS: Scenario[] = [
-  { label: 'base 20y', buy: buyParams(), rent: rentParams(), years: 20 },
-  { label: 'base 5y', buy: buyParams(), rent: rentParams(), years: 5 },
-  { label: 'base 1y', buy: buyParams(), rent: rentParams(), years: 1 },
-  { label: 'base 30y', buy: buyParams(), rent: rentParams(), years: 30 },
-  {
-    label: 'financeDownPayment',
-    buy: buyParams({ financeDownPayment: true }),
-    rent: rentParams(),
-    years: 20,
-  },
-  {
-    label: 'investDownPayment=false',
-    buy: buyParams(),
-    rent: rentParams({ investDownPayment: false }),
-    years: 10,
-  },
-  {
-    label: 'additionalYearlyInvestment rent',
-    buy: buyParams(),
-    rent: rentParams({
-      additionalYearlyInvestment: 1_000,
-      additionalInvestmentStartYear: 2,
-      additionalInvestmentEndYear: 8,
-    }),
-    years: 10,
-  },
-  {
-    label: 'apartment_new',
-    buy: buyParams({ propertyType: 'apartment_new', buildingAge: 0 }),
-    rent: rentParams(),
-    years: 10,
-  },
-  {
-    label: 'house_resale',
-    buy: buyParams({ propertyType: 'house_resale' }),
-    rent: rentParams(),
-    years: 15,
-  },
-];
-
-describe('runComparison parity vs DefaultComparisonCalculator', () => {
-  const calc = new DefaultComparisonCalculator();
-
-  for (const { label, buy, rent, years } of SCENARIOS) {
-    it(label, () => {
-      const newRes = runComparison({ buy, rent, years, discountRate: buy.discountRate });
-      const oldRes = calc.compute({ buy, rent, horizon: { years }, discountRate: buy.discountRate });
-
-      expect(newRes.npvBuy).toBeCloseTo(oldRes.npvBuy, 6);
-      expect(newRes.npvRent).toBeCloseTo(oldRes.npvRent, 6);
-      expect(newRes.breakEvenYear).toBe(oldRes.breakEvenYear);
-
-      expect(newRes.series).toHaveLength(oldRes.series.length);
-      for (let i = 0; i < oldRes.series.length; i++) {
-        const n = newRes.series[i]!;
-        const o = oldRes.series[i]!;
-        expect(n.year).toBe(o.year);
-        expect(n.buyCashflow).toBeCloseTo(o.buyCashflow, 6);
-        expect(n.rentCashflow).toBeCloseTo(o.rentCashflow, 6);
-        expect(n.cumulativeBuy).toBeCloseTo(o.cumulativeBuy, 6);
-        expect(n.cumulativeRent).toBeCloseTo(o.cumulativeRent, 6);
-      }
-
-      expect(newRes.wealthSeries).toHaveLength(oldRes.wealthSeries.length);
-      for (let i = 0; i < oldRes.wealthSeries.length; i++) {
-        const n = newRes.wealthSeries[i]!;
-        const o = oldRes.wealthSeries[i]!;
-        expect(n.year).toBe(o.year);
-        expect(n.buyWealth).toBeCloseTo(o.buyWealth, 6);
-        expect(n.rentWealth).toBeCloseTo(o.rentWealth, 6);
-      }
-
-      expect(newRes.investmentSeries).toHaveLength(oldRes.investmentSeries.length);
-      for (let i = 0; i < oldRes.investmentSeries.length; i++) {
-        const n = newRes.investmentSeries[i]!;
-        const o = oldRes.investmentSeries[i]!;
-        expect(n.year).toBe(o.year);
-        expect(n.buyContribution).toBeCloseTo(o.buyContribution, 6);
-        expect(n.buyBalanceGross).toBeCloseTo(o.buyBalanceGross, 6);
-        expect(n.rentContribution).toBeCloseTo(o.rentContribution, 6);
-        expect(n.rentBalanceGross).toBeCloseTo(o.rentBalanceGross, 6);
-      }
-
-      const nt = newRes.buyTerminalWealth;
-      const ot = oldRes.buyTerminalWealth;
-      expect(nt.salePriceAtN).toBeCloseTo(ot.salePriceAtN, 6);
-      expect(nt.outstandingLoan).toBeCloseTo(ot.outstandingLoan, 6);
-      expect(nt.sellingCosts).toBeCloseTo(ot.sellingCosts, 6);
-      expect(nt.propertyCapitalGainsTax).toBeCloseTo(ot.propertyCapitalGainsTax, 6);
-      expect(nt.homeEquityAfterTax).toBeCloseTo(ot.homeEquityAfterTax, 6);
-      expect(nt.investmentPortfolioAfterTax).toBeCloseTo(ot.investmentPortfolioAfterTax, 6);
-      expect(nt.cumulativeCashflowPaid).toBeCloseTo(ot.cumulativeCashflowPaid, 6);
-      expect(nt.total).toBeCloseTo(ot.total, 6);
-
-      const nr = newRes.rentTerminalWealth;
-      const or = oldRes.rentTerminalWealth;
-      expect(nr.investmentPortfolioAfterTax).toBeCloseTo(or.investmentPortfolioAfterTax, 6);
-      expect(nr.investmentPortfolioGross).toBeCloseTo(or.investmentPortfolioGross, 6);
-      expect(nr.securitiesCapitalGainsTax).toBeCloseTo(or.securitiesCapitalGainsTax, 6);
-      expect(nr.cumulativeCashflowPaid).toBeCloseTo(or.cumulativeCashflowPaid, 6);
-      expect(nr.depositReturned).toBeCloseTo(or.depositReturned, 6);
-      expect(nr.total).toBeCloseTo(or.total, 6);
+describe('runComparison', () => {
+  it('seeds the rent investment account with the buyer purchase outflow minus rent move-in', () => {
+    const result = runComparison({
+      buy: buyParams(),
+      rent: rentParams(),
+      years: 1,
+      discountRate: 0.04,
     });
-  }
+
+    // Rent investment account is seeded with (20k down + 2k transfer tax = 22k) at year 0.
+    // At year 1 the balance should exceed 22k (compounded + any surplus).
+    expect(result.wealthSeries).toHaveLength(1);
+    expect(result.rentTerminalWealth.investmentPortfolioGross).toBeGreaterThan(22_000);
+  });
+
+  it('returns a break-even year in [1, 30] when buying becomes cheaper', () => {
+    const result = runComparison({
+      buy: buyParams(),
+      rent: rentParams(),
+      years: 30,
+      discountRate: 0.04,
+    });
+
+    if (result.breakEvenYear !== null) {
+      expect(result.breakEvenYear).toBeGreaterThanOrEqual(1);
+      expect(result.breakEvenYear).toBeLessThanOrEqual(30);
+    }
+    expect(result.wealthSeries).toHaveLength(30);
+  });
+
+  it('routes yearly surplus to whichever side is cheaper', () => {
+    // Rent expensive, buy nearly free — buyer should accumulate investment from surplus.
+    const result = runComparison({
+      buy: buyParams({
+        loanTermYears: 1,
+        mortgageRate: 0,
+        downPaymentPct: 1,
+        purchasePrice: 1,
+        appreciationRate: 0,
+      }),
+      rent: rentParams({ monthlyRentBase: 100, rentIndexation: 0, investmentReturnRate: 0 }),
+      years: 5,
+      discountRate: 0,
+    });
+
+    expect(result.buyTerminalWealth.investmentPortfolioAfterTax).toBeGreaterThan(0);
+  });
+
+  it('emits investmentSeries with a year-0 seed row plus N yearly rows', () => {
+    const result = runComparison({
+      buy: buyParams(),
+      rent: rentParams(),
+      years: 5,
+      discountRate: 0.04,
+    });
+
+    expect(result.investmentSeries).toHaveLength(6); // year 0 + years 1..5
+    expect(result.investmentSeries[0]!.year).toBe(0);
+    expect(result.investmentSeries[0]!.buyBalanceGross).toBe(0);
+    expect(result.investmentSeries[0]!.rentBalanceGross).toBeGreaterThan(0);
+    expect(result.investmentSeries[0]!.rentContribution).toBe(
+      result.investmentSeries[0]!.rentBalanceGross,
+    );
+    for (let i = 1; i < result.investmentSeries.length; i++) {
+      expect(result.investmentSeries[i]!.rentBalanceGross).toBeGreaterThanOrEqual(
+        result.investmentSeries[i - 1]!.rentBalanceGross,
+      );
+    }
+  });
+
+  it('skips the rent-side seed when investDownPayment is false', () => {
+    const result = runComparison({
+      buy: buyParams(),
+      rent: rentParams({ investDownPayment: false }),
+      years: 5,
+      discountRate: 0,
+    });
+
+    expect(result.investmentSeries[0]!.rentBalanceGross).toBe(0);
+    expect(result.investmentSeries[0]!.rentContribution).toBe(0);
+  });
+
+  it('rolls the down payment into the loan when financeDownPayment is true', () => {
+    const financed = runComparison({
+      buy: buyParams({ financeDownPayment: true }),
+      rent: rentParams({ investDownPayment: false }),
+      years: 1,
+      discountRate: 0,
+    });
+    const notFinanced = runComparison({
+      buy: buyParams({ financeDownPayment: false }),
+      rent: rentParams({ investDownPayment: false }),
+      years: 1,
+      discountRate: 0,
+    });
+
+    expect(financed.buyTerminalWealth.outstandingLoan).toBeGreaterThan(0);
+    expect(financed.buyTerminalWealth.outstandingLoan).toBeGreaterThan(
+      notFinanced.buyTerminalWealth.outstandingLoan,
+    );
+  });
+
+  it('contributes additional yearly investment inside the window', () => {
+    const base = runComparison({
+      buy: buyParams(),
+      rent: rentParams({ investDownPayment: false, investmentReturnRate: 0 }),
+      years: 3,
+      discountRate: 0,
+    });
+    const withExtra = runComparison({
+      buy: buyParams(),
+      rent: rentParams({
+        investDownPayment: false,
+        investmentReturnRate: 0,
+        additionalYearlyInvestment: 1_000,
+        additionalInvestmentStartYear: 1,
+        additionalInvestmentEndYear: 3,
+      }),
+      years: 3,
+      discountRate: 0,
+    });
+
+    const baseRent = base.investmentSeries[3]!.rentBalanceGross;
+    const extraRent = withExtra.investmentSeries[3]!.rentBalanceGross;
+    expect(extraRent - baseRent).toBeCloseTo(3_000, 6);
+  });
+
+  it('does not contribute additional yearly investment outside the window', () => {
+    const result = runComparison({
+      buy: buyParams(),
+      rent: rentParams({
+        investDownPayment: false,
+        additionalYearlyInvestment: 1_000,
+        additionalInvestmentStartYear: 5,
+        additionalInvestmentEndYear: 10,
+        investmentReturnRate: 0,
+      }),
+      years: 4,
+      discountRate: 0,
+    });
+
+    expect(result.investmentSeries[4]!.rentContribution).toBe(0);
+  });
+
+  it('computes NPV at zero discount as a finite number', () => {
+    const result = runComparison({
+      buy: buyParams(),
+      rent: rentParams(),
+      years: 5,
+      discountRate: 0,
+    });
+
+    expect(Number.isFinite(result.npvBuy)).toBe(true);
+    expect(Number.isFinite(result.npvRent)).toBe(true);
+  });
 });

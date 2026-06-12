@@ -1,4 +1,4 @@
-import { AnnuityAmortizationSchedule } from '../packages/comparison-engine/src/calculation/amortization';
+import { AnnuityAmortizationSchedule } from '../packages/calculations/src/shared/amortization';
 
 const [principalArg, rateArg, termArg] = process.argv.slice(2);
 
