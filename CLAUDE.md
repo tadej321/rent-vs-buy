@@ -6,18 +6,18 @@ A public, **stateless** web calculator that compares renting vs. buying a home i
 
 **The calculator is the centre of gravity.** Everything else — UI, data ingestion, persistence, i18n, routing — exists to serve it. When you propose a change, ask "how does this serve the calculator?" If the answer is "it doesn't, but it's nice", reconsider.
 
-The calculator lives in `packages/comparison-engine` as **pure TypeScript** with no framework dependencies. That purity is load-bearing: it makes the math testable in isolation, importable from anywhere, and immune to UI churn.
+The calculator lives in `packages/calculations` as **pure TypeScript** with no framework dependencies. That purity is load-bearing: it makes the math testable in isolation, importable from anywhere, and immune to UI churn.
 
 ## Architectural layering (per feature, in apps/web)
 
 | Layer | Location | Allowed to do |
 |---|---|---|
 | **Presentation** | `apps/web/src/features/<feature>/presentation/` | React, Tailwind, Framer Motion. **No domain math, no I/O.** |
-| **Application** | `apps/web/src/features/<feature>/application/` | Orchestration. Compose use cases, transform inputs, call the comparison engine, package results. |
-| **Infrastructure** | `apps/web/src/features/<feature>/infrastructure/` | Network adapters (e.g. clients of `/api/reference-data/*`). Implements ports defined in `comparison-engine`. |
-| **Domain** | `packages/comparison-engine` | Pure types, abstract calc classes, statutory rules, ports. Imported by the layers above. |
+| **Application** | `apps/web/src/features/<feature>/application/` | Orchestration. Calls `projectBuy`/`projectRent` from `@rent-vs-buy/calculations`, runs the invest-the-differential loop, packages `ExtendedComparisonResult`. |
+| **Infrastructure** | `apps/web/src/features/<feature>/infrastructure/` | Network adapters, localStorage adapters. No domain math. |
+| **Domain** | `packages/calculations` | Pure functions (`projectBuy`, `projectRent`), shared math (`InvestmentAccount`, `npv`), full-snapshot defaults. |
 
-`apps/functions` is itself an infrastructure module — it ingests external sources and writes to Firestore. It shares **domain shapes** with the rest of the system via `@rent-vs-buy/types` (the composed `ReferenceData` document plus per-concept ingestion / reference slice schemas); persistence metadata (ingestion timestamp, schema version) is stamped by `ReferenceDataService` in `apps/functions` and not exported from `comparison-engine`.
+`apps/functions` is itself an infrastructure module — it ingests external sources and writes to Firestore. It shares **domain shapes** with the rest of the system via `@rent-vs-buy/types` (the composed `ReferenceData` document plus per-concept ingestion / reference slice schemas); persistence metadata (ingestion timestamp, schema version) is stamped by `ReferenceDataService` in `apps/functions` and not exported from `calculations`.
 
 ## Project structure
 
@@ -27,8 +27,8 @@ rent-vs-buy/
 │   ├── web/         Next.js application
 │   └── functions/   Firebase Cloud Functions
 ├── packages/
-│   ├── comparison-engine/   Pure-TS calculator (see separate section)
-│   └── types/               Shared TypeScript types & string-enums (see separate section)
+│   ├── calculations/   Pure-TS calculator (see separate section)
+│   └── types/          Shared TypeScript types & string-enums (see separate section)
 └── temp/            Read-only parameter spec — every input field, external source,
                      and horizon non-linearity is enumerated here
 ```
@@ -59,22 +59,22 @@ apps/web/src/
 
 **`server/`** holds modules that must never be imported from the client — anything touching the Admin SDK, secrets, or server-only env vars. Files here begin with `import 'server-only'`; the build fails loudly if a client component pulls them in. That's the point.
 
-**`shared/`** is for things genuinely consumed by multiple features. Default to feature-local; only promote to shared when a second consumer appears. `shared/ui/` is for Tailwind-styled primitives (Button, Field, Layout). `shared/lib/` is for pure, framework-agnostic utilities. Anything domain-flavoured belongs in `comparison-engine`, not here.
+**`shared/`** is for things genuinely consumed by multiple features. Default to feature-local; only promote to shared when a second consumer appears. `shared/ui/` is for Tailwind-styled primitives (Button, Field, Layout). `shared/lib/` is for pure, framework-agnostic utilities. Anything domain-flavoured belongs in `calculations`, not here.
 
 #### features/rent-vs-buy/
 
 ```
 apps/web/src/features/rent-vs-buy/
-├── presentation/    React components, hooks, animations
-├── application/     Use-case interfaces — orchestration contracts
-└── infrastructure/  Adapters that implement comparison-engine ports
+├── presentation/    React components, hooks, animations, form ↔ URL mapping
+├── application/     run-comparison.ts — orchestrates projectBuy + projectRent
+└── infrastructure/  LocalStoragePresetRepository, future API adapters
 ```
 
-**`presentation/`** holds React components, hooks, Framer Motion sections, Tailwind styling. **No domain math, no I/O.** Components consume application-layer use cases — they do not call the engine or fetch data directly.
+**`presentation/`** holds React components, hooks, Framer Motion sections, Tailwind styling. **No domain math, no I/O.** Components consume the application layer; they never call `projectBuy`/`projectRent` directly.
 
-**`application/`** holds use-case interfaces: the orchestration contracts the UI calls. Each use case packages "given these inputs, produce this output" without committing to *how*. The UI depends only on these interfaces; concrete implementations slot in here later but never leak upward into presentation.
+**`application/run-comparison.ts`** is the single orchestration entry point. It calls `projectBuy` and `projectRent`, runs the invest-the-differential loop, builds NPV, and returns `ExtendedComparisonResult`. `discountRate` and `horizonYears` are passed in as scalar arguments — they are not properties of `BuyParameters`/`RentParameters`.
 
-**`infrastructure/`** holds adapters for outbound concerns. The pattern: an interface in this folder extends a port from `comparison-engine` (e.g. `ReferenceDataHttpClient extends ReferenceDataProvider`); the concrete adapter fetches `/api/reference-data/<slug>` and shapes the response into the engine's expected types. Anything that talks to the network, Firestore, or browser APIs belongs here.
+**`infrastructure/`** holds adapters for outbound concerns — `LocalStoragePresetRepository` for preset persistence, and future HTTP adapters for reference data. No domain math here.
 
 ### apps/functions
 
@@ -125,28 +125,33 @@ The split between `lib/services/<system>/` and `lib/application/ingestion/<conce
 
 ```
 packages/types/src/
-├── horizon.ts            Comparison time window
 ├── buy-parameters.ts     Buy-side user inputs + PropertyType / MortgageRateType
 ├── rent-parameters.ts    Rent-side user inputs + FurnishedStatus / RentalPropertyType
-├── reference-data.ts     SIRegion, DwellingClass, Macro/Municipality/Rent ReferenceData
+├── comparison-scenario.ts  ComparisonScenario (horizonYears + discountRate at top level), SavedPreset
+├── reference-data.ts     SIRegion, DwellingClass
 ├── reference-data/       Per-concept zod schemas (see "Reference-data models" below)
 │   ├── index.ts          Composed reference-data document — nests every concept slice
 │   └── <concept>/
 │       ├── ingestion.ts  Schema for what an ingestion adapter returns
 │       └── reference.ts  Schema for the slice persisted into reference-data
 ├── comparison-result.ts  ComparisonResult, YearlyCashflow/Wealth, breakdown rollups
+├── projections/          BuyProjectionResult, RentProjectionResult and their sub-types
 └── index.ts              Public re-export barrel
 ```
 
-`@rent-vs-buy/types` is the single home for **shared shapes consumed by multiple packages or apps** (engine + functions + web): TypeScript types, string-union enums (`'apartment' | 'house'`, `'fixed' | 'variable'`), and the zod schemas for reference-data concepts.
+`@rent-vs-buy/types` is the single home for **shared shapes consumed by multiple packages or apps**: TypeScript types, string-union enums (`'apartment' | 'house'`, `'fixed' | 'variable'`), and the zod schemas for reference-data concepts.
 
 It carries minimal runtime code — the only runtime exports are zod schemas and their paired `parseX` functions for reference-data concepts. Everything else is type-only.
 
-What doesn't go here: class definitions (those stay in the package that owns them, e.g. `comparison-engine`); per-class I/O alias types (`PurchaseBreakdown`, `TransferTaxInput`, etc.) that are tightly coupled to a class.
+What doesn't go here: class definitions (those stay in the package that owns them); per-function I/O alias types tightly coupled to a specific function.
 
-Consumers: every other package that needs a shared shape declares `"@rent-vs-buy/types": "workspace:*"` in `dependencies` and imports with `import { ... } from '@rent-vs-buy/types'` (or `import type { ... }` for type-only imports). The engine does not re-export these — pulling a type via the engine package is wrong; go to the types package directly.
+Consumers: every other package that needs a shared shape declares `"@rent-vs-buy/types": "workspace:*"` in `dependencies` and imports with `import { ... } from '@rent-vs-buy/types'` (or `import type { ... }` for type-only imports). The calculations package does not re-export these — pulling a type via the calculations package is wrong; go to the types package directly.
 
 Build & consumption: because runtime exports (zod schemas, `parseX` parsers) are consumed at runtime by `apps/functions` — which compiles to CommonJS and `require()`s its workspace deps as plain JS — this package **does** have a build step (`pnpm -F @rent-vs-buy/types build` → emits CJS + `.d.ts` to `dist/`). Its `package.json` `exports` map exposes both shapes: the `require` condition points to `./dist/index.js` (functions), while `types`/`default` point at `./src/index.ts` so `apps/web` keeps consuming raw TS through Next.js `transpilePackages` and IDEs see source for go-to-definition. `apps/functions` build script depends on this build; if you run `pnpm -F functions dev` and see the emulator load zero functions with `SyntaxError: Unexpected token 'export'`, the types `dist/` is stale or missing.
+
+### Key type: ComparisonScenario
+
+`horizonYears` and `discountRate` live on `ComparisonScenario`, **not** on `BuyParameters` or `RentParameters`. They are comparison-run concerns (how long to run; what to discount at), not inputs to the property or tenancy cost model. The `SAVED_PRESET_SCHEMA_VERSION` constant is the versioning seam for localStorage presets; bump it and add a migration in `LocalStoragePresetRepository` whenever the scenario shape changes incompatibly.
 
 ### Reference-data models
 
@@ -220,81 +225,76 @@ The composed `ReferenceData` is the canonical type consumers depend on; per-conc
 
 ---
 
-## The comparison engine
+## The calculations package
 
 ```
-packages/comparison-engine/src/
-├── calculation/   Abstract calculator — template-method hierarchy
-├── statutory/     Slovenian legal rules
-├── ports/         Outbound interfaces (DI seams)
-└── index.ts       The package's public surface — only what's re-exported here is consumable
+packages/calculations/src/
+├── buy/           projectBuy — buy-side cashflow projection (pure function)
+│   ├── project-buy.ts
+│   ├── purchase-costs.ts
+│   ├── mortgage-costs.ts
+│   ├── recurring-costs.ts
+│   ├── statutory-costs.ts
+│   └── terminal-breakdown.ts
+├── rent/          projectRent — rent-side cashflow projection (pure function)
+│   ├── project-rent.ts
+│   ├── move-in-costs.ts
+│   ├── rent-payment.ts
+│   ├── recurring-costs.ts
+│   ├── churn-costs.ts
+│   └── terminal-breakdown.ts
+├── shared/        Reusable math
+│   ├── amortization.ts      AnnuityAmortizationSchedule — monthly annuity × 12
+│   ├── investment-account.ts  InvestmentAccount — per-tranche securities CGT (ZDoh-2)
+│   ├── escalation.ts        cpiFactor, escalation helpers
+│   └── npv.ts               npv pure function
+├── defaults/      Full-snapshot defaults for all parameters
+│   ├── buy-defaults.ts      DEFAULT_BUY_PARAMETERS (all fractions)
+│   ├── rent-defaults.ts     DEFAULT_RENT_PARAMETERS (all fractions)
+│   └── shared-defaults.ts   DEFAULT_HORIZON_YEARS, DEFAULT_DISCOUNT_RATE
+└── index.ts       Public surface — import only from @rent-vs-buy/calculations
 ```
 
-The package is pure TypeScript. **Nothing in this tree may import React, Firebase, `fetch`, or any Node-only API.** That purity is load-bearing: it lets the engine be unit-tested in isolation, run in browser or server, and stay stable while the UI churns. If you need I/O, define a port in `ports/` and let infrastructure implement it.
+The package is pure TypeScript. **Nothing in this tree may import React, Firebase, `fetch`, or any Node-only API.** That purity is load-bearing: it lets the engine be unit-tested in isolation, run in browser or server, and stay stable while the UI churns.
 
-Data shapes the engine consumes (`BuyParameters`, `RentParameters`, `Horizon`, `ReferenceData`, etc.) come from `@rent-vs-buy/types`. The engine exports behaviour only — classes, top-level functions, port interfaces, and the per-class I/O alias types that are coupled to a specific class.
+### Entry points
 
-### calculation/
+Two public functions:
 
-```
-src/calculation/
-├── cashflow-projection.ts     Abstract base — template method
-├── buy-projection.ts          Buy-side cashflow shape (extends base)
-├── rent-projection.ts         Rent-side cashflow shape (extends base)
-├── comparison-calculator.ts   Top-level orchestrator interface
-├── npv.ts                     Discounting interface
-└── amortization.ts            Mortgage schedule interface
+```ts
+projectBuy(params: BuyParameters, years: number): BuyProjectionResult
+projectRent(params: RentParameters, years: number): RentProjectionResult
 ```
 
-The shape of the calculator. A template-method hierarchy: `CashflowProjection<TParams>` defines the year-loop, `BuyProjection` and `RentProjection` extend it with side-specific cost categories (mortgage / recurring / statutory vs. rent / operating / churn). The split into named cost categories is intentional — each has different temporal dynamics (mortgage stops at term, statutory costs jump at age tiers, churn re-incurs every N years) and each becomes independently testable.
+Both return a full-snapshot result: purchase/move-in breakdown, one row per year, terminal breakdown, and aggregate totals. Neither function receives `discountRate` or `horizonYears` — those are caller concerns that belong on `ComparisonScenario` or passed directly to `runComparison` in the web app.
 
-What goes here: abstract classes for cashflow projections, interfaces for the orchestrator (`ComparisonCalculator`), interfaces for reusable math units (`NpvAggregator`, `AmortizationSchedule`). What doesn't: concrete arithmetic (deferred to next phase), Slovenian-specific rules (those live in `statutory/`).
+### Key invariants
 
-### statutory/
+- **Monthly annuity × 12**: `AnnuityAmortizationSchedule` computes the standard bank monthly annuity and multiplies by 12 for the annual payment. Not the academic annual annuity formula.
+- **Rezervni sklad single-source**: `statutory-costs.ts` returns `_rezervniSkladForDeduction` alongside the public breakdown so `recurring-costs.ts` can net it out of maintenance without recomputing.
+- **Churn smoothing**: `computeChurnSetup` is called once per `projectRent`, then `churnCosts` distributes the lump per year weighted by rent level, preserving horizon totals.
+- **All rate fields are fractions** (0.20 = 20 %). The web layer converts percent URL inputs at the boundary via `pctToFrac`; defaults are already fractions.
 
-```
-src/statutory/
-├── statutory-rule.ts          Abstract base — id + source + apply
-├── transfer-tax-rule.ts       FURS — 2% on resale (ZDPN-2)
-├── vat-rule.ts                FURS — 9.5%/22% on new builds (ZDDV-1)
-├── capital-gains-tax-rule.ts  FURS — bracket by holding years (ZDoh-2)
-├── nusz-rule.ts               Per-občina land use fee
-├── rezervni-sklad-rule.ts     Mandatory reserve fund (tier by building age)
-└── notary-fee-rule.ts         Notary tariff (Notarska zbornica)
-```
+### Statutory rules (internal)
 
-One file per Slovenian statutory concept. Each file defines an abstract subclass of `StatutoryRule<TIn, TOut>` carrying `id` (versioned, e.g. `'FURS.ZDPN2.transferTax.v2026'`), `source` (legal citation), and `apply(input) → output`. The file header comment cites the law/ordinance.
+Slovenian statutory rules (`transfer-tax-rule.ts`, `vat-rule.ts`, `capital-gains-tax-rule.ts`, `nusz-rule.ts`, `rezervni-sklad-rule.ts`, `notary-fee-rule.ts`, `securities-capital-gains-tax-rule.ts`) are **not exported** from the package barrel. They are internal implementation details of the buy/rent cost functions. Each rule is implemented as a class (versioned `id`, `source` citation) so future rate changes can coexist with old ones.
 
-Why classes (rather than plain functions): laws change. Wrapping each rule in a versioned class lets a new edition coexist with the old one and keeps the citation attached to the logic.
+### Defaults
 
-What goes here: any rule whose authoritative source is Slovenian statute, ordinance, or official tariff. Adding a new rule = adding a new file (no batching). What doesn't: market practice averages (those are reference data, not law), generic financial math (that's `calculation/`).
+`DEFAULT_BUY_PARAMETERS` and `DEFAULT_RENT_PARAMETERS` are full-snapshot concrete objects seeded from live reference data (annotated `// [snapshot]`). They allow the package to be used standalone without a Firestore round-trip. Update the snapshot fields when ingested reference data changes significantly. `DEFAULT_HORIZON_YEARS = 30`, `DEFAULT_DISCOUNT_RATE = 0.04`.
 
-### ports/
+### Consumption
 
-```
-src/ports/
-├── reference-data-provider.ts   Engine asks: give me macro/obcina/rents data
-└── clock.ts                     Engine asks: what is "today"
-```
-
-Outbound interfaces — the seams where the engine asks the outside world for something. Pure `interface` declarations (no shared behaviour, so no abstract classes). Implemented by `apps/web/src/features/<feature>/infrastructure/` for production and by test stubs in unit tests.
-
-What goes here: any contract for data or capabilities the engine consumes from outside its world. What doesn't: types describing that data (those are in `model/`); concrete adapters (those are in app-side infrastructure).
-
-### index.ts
-
-The package's public surface. Only what is re-exported here is part of the package's API; everything else is internal. Consumers must import from `@rent-vs-buy/comparison-engine`, never from a deep path inside `src/`. The package is consumed as raw TypeScript — `package.json` `exports` points directly at `src/index.ts`, so there is no build step. `apps/web` lists it under Next.js `transpilePackages`; `apps/functions` only `import type`s from it.
-
-The package is the bounded context. It is *not* called `domain` because that names the pattern, not the purpose — `comparison-engine` describes what it does.
+The package is consumed as raw TypeScript — `package.json` `exports` points directly at `src/index.ts`, so there is no build step. `apps/web` lists it under Next.js `transpilePackages`; `apps/functions` only `import type`s from it.
 
 ## Hard rules (do not break)
 
-1. **`packages/comparison-engine` stays pure.** No `fetch`, no Firebase imports, no React, no Node-only APIs. If you need I/O, define a port interface here and implement it in an infrastructure module.
+1. **`packages/calculations` stays pure.** No `fetch`, no Firebase imports, no React, no Node-only APIs. All I/O belongs in the caller.
 2. **Firestore is server-only.** `firestore.rules` denies all client access. Reads happen via `firebase-admin` in Next.js Route Handlers or RSC. Never import the Firebase Web SDK in `apps/web`.
-3. **Calculation runs from `comparison-engine`, not duplicated in the UI.** Inputs flow into a `ComparisonCalculator` implementation; the result flows out to presentation. The presentation layer never reaches into `calculation/` shortcuts.
+3. **Calculation runs from `packages/calculations`, not duplicated in the UI.** The presentation layer calls `projectBuy`/`projectRent` via `runComparison` in the application layer — never directly.
 4. **Cloud Functions ingest, they don't calculate.** `apps/functions` exists to fetch external sources monthly and write normalised documents to Firestore. Calculation logic must not leak in.
-5. **Statutory rules cite their source.** Every `StatutoryRule` subclass must populate `id` and `source` with a real citation (FURS act, Uradni list, NotaryChamber tariff, etc.). Future maintainers need to verify rates against the law.
-6. **State lives in URL search params.** No accounts, no client-side persistence, no `localStorage` as a primary store. Scenarios must be deep-linkable.
+5. **Statutory rules cite their source.** Every statutory rule class must carry `id` and `source` with a real citation (FURS act, Uradni list, NotaryChamber tariff, etc.). Future maintainers need to verify rates against the law.
+6. **State lives in URL search params.** No accounts, no client-side persistence, no `localStorage` as a primary store. Scenarios must be deep-linkable. (localStorage is used for presets only — not for the active scenario.)
 
 ## Tech stack
 
@@ -308,39 +308,28 @@ The package is the bounded context. It is *not* called `domain` because that nam
 | Server | Firebase Admin SDK in Route Handlers + RSC |
 | Functions | `firebase-functions` v2, Cloud Scheduler (monthly cadence) |
 | Monorepo | pnpm workspaces + Turborepo |
-| Internal packages | `@rent-vs-buy/comparison-engine` is consumed as TS source (no build step); `apps/web` transpiles it via Next.js `transpilePackages`. `@rent-vs-buy/types` is dual-shipped — TS source for web/IDE, CJS `dist/` for `apps/functions` runtime |
-| Testing | `vitest` for `comparison-engine` (highest-value tests live there) |
+| Internal packages | `@rent-vs-buy/calculations` is consumed as TS source (no build step); `apps/web` transpiles it via Next.js `transpilePackages`. `@rent-vs-buy/types` is dual-shipped — TS source for web/IDE, CJS `dist/` for `apps/functions` runtime |
+| Testing | `vitest` — tests in `tests/` at repo root; highest-value tests in `tests/calculations/` |
 
 ## Key data flows
 
 **Ingestion (monthly, batch):** Cloud Scheduler → `refreshReferenceData` Function → each concept-named `IngestionAdapter` (e.g. `MortgageRatesAdapter`, `NuszAdapter`, …) fetches via a per-system service in `lib/services/<system>/` (BSI, SURS, Eurostat, GURS, …) and returns its typed `<Concept>Ingestion` slice → the orchestrator parses each slice into its reference-side shape and assembles the composed `ReferenceData` document → `ReferenceDataService.create()` stamps metadata and writes one document to the `reference-data` collection.
 
-**Calculation (per request, real-time):** User on `/[locale]/compare` → RSC reads needed reference-data slices via Admin SDK → client island hydrates with reference data + URL params → edits trigger the application use case → `ComparisonCalculator` runs in `comparison-engine` → `ComparisonResult` rendered. `/api/reference-data/[slug]` exists for client-side refreshes (e.g. after občina change).
-
-## Scaffolding state (as of 2026-05-08)
-
-The repo is currently **scaffolding only**: every architectural seam is defined as an abstract class or interface; no concrete arithmetic, no real Firestore reads, no real ingestion. Verify with:
-
-```bash
-pnpm install
-pnpm -F @rent-vs-buy/comparison-engine typecheck
-pnpm -F web typecheck
-pnpm -F functions typecheck
-```
-
-**Concrete implementations belong in a later phase** — do not add real math, real fetches, or real Firestore writes unless the user explicitly asks for them. When implementing, work against the abstractions already in place rather than creating new ones.
+**Calculation (per request, real-time):** User on `/[locale]/compare` → RSC reads needed reference-data slices via Admin SDK → client island hydrates with reference data + URL params → edits trigger `useComparisonResult` → `runComparison` (application layer) calls `projectBuy`/`projectRent`, runs invest-the-differential loop → `ExtendedComparisonResult` rendered. `/api/reference-data/[slug]` exists for client-side refreshes (e.g. after občina change).
 
 ## Commands
 
 ```bash
-pnpm install                                       # workspace install
-pnpm dev                                           # turbo dev (runs all dev tasks)
-pnpm build                                         # turbo build
-pnpm typecheck                                     # turbo typecheck
-pnpm -F web dev                                    # Next.js dev only
+pnpm install                                    # workspace install
+pnpm dev                                        # turbo dev (runs all dev tasks)
+pnpm build                                      # turbo build
+pnpm typecheck                                  # turbo typecheck
+pnpm test                                       # vitest run
+pnpm -F web dev                                 # Next.js dev only
 pnpm -F web typecheck
 pnpm -F functions typecheck
-pnpm -F @rent-vs-buy/comparison-engine typecheck
+pnpm -F @rent-vs-buy/calculations typecheck
+pnpm -F @rent-vs-buy/types build                # rebuild CJS dist (required after types changes)
 firebase emulators:start --only functions,firestore   # local ingestion smoke test
 ```
 
@@ -361,14 +350,14 @@ A service class:
 - Each method **validates input** (and the returned data, where applicable) against a zod schema before/after the Firestore call. Shape validation only — value-range sanity belongs further up the stack (in adapters, for ingestion).
 - Methods **do not perform business logic**. No composition, no merging, no computation. Orchestrators in `lib/` build the document; the service just persists it.
 
-Adding a new collection = adding a new service file following the same template. The collection's name constant and document type live inside the service file (or alongside it in the same folder) — the engine never sees storage shapes.
+Adding a new collection = adding a new service file following the same template. The collection's name constant and document type live inside the service file (or alongside it in the same folder) — the calculations package never sees storage shapes.
 
 The `ReferenceDataService` in `apps/functions/src/lib/services/firestore/reference-data-service.ts` is the canonical example.
 
 ## Conventions
 
-- TypeScript strict everywhere. No `any` leaking out of `comparison-engine`'s public API.
-- Prefer abstract classes when there's a meaningful template method (e.g. `CashflowProjection.project()` loops over years and delegates to abstract `projectYear` / `terminalCashflow`). Use plain interfaces for ports with no shared behaviour.
+- TypeScript strict everywhere. No `any` leaking out of `calculations`'s public API.
+- Prefer pure functions over classes unless state genuinely earns it. The only stateful class in `calculations` is `InvestmentAccount` — it accumulates per-tranche basis across years.
 - One file per concept. Statutory rules each get their own file with the source citation in a comment at the top.
-- When an abstract subclass exists only to carry metadata (`sourceId`, `description`) and has exactly one concrete implementation, collapse to a single class extending the polymorphic base directly. Don't re-introduce the split until a second concrete actually shows up.
+- When an abstract subclass exists only to carry metadata and has exactly one concrete implementation, collapse to a single class. Don't re-introduce the split until a second concrete actually shows up.
 - No comments restating what code does. Comments are reserved for *why* — non-obvious constraints, statutory citations, or invariants.
