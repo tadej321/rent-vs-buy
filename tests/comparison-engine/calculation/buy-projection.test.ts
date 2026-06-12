@@ -61,9 +61,14 @@ describe('AnnuityAmortizationSchedule', () => {
     const entries = s.generate(100_000, 0.05, 10);
     expect(entries).toHaveLength(10);
     expect(entries[9]!.closingBalance).toBeCloseTo(0, 6);
-    const expectedPayment =
-      (100_000 * 0.05 * Math.pow(1.05, 10)) / (Math.pow(1.05, 10) - 1);
-    expect(entries[0]!.annualPayment).toBeCloseTo(expectedPayment, 6);
+    // Engine uses monthly compounding (standard bank practice): monthly payment × 12.
+    const monthlyRate = 0.05 / 12;
+    const months = 10 * 12;
+    const monthlyPayment =
+      (100_000 * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+      (Math.pow(1 + monthlyRate, months) - 1);
+    const expectedAnnualPayment = monthlyPayment * 12;
+    expect(entries[0]!.annualPayment).toBeCloseTo(expectedAnnualPayment, 6);
   });
 
   it('falls back to linear repayment when rate is zero', () => {
