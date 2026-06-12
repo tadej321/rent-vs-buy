@@ -96,6 +96,9 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.2.8
         version: 1.2.8(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@rent-vs-buy/calculations':
+        specifier: workspace:*
+        version: link:../../packages/calculations
       '@rent-vs-buy/comparison-engine':
         specifier: workspace:*
         version: link:../../packages/comparison-engine
@@ -178,6 +181,16 @@ importers:
       tailwindcss:
         specifier: ^4.0.0
         version: 4.2.4
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
+  packages/calculations:
+    dependencies:
+      '@rent-vs-buy/types':
+        specifier: workspace:*
+        version: link:../types
+    devDependencies:
       typescript:
         specifier: ^5.5.0
         version: 5.9.3

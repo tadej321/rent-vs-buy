@@ -1,0 +1,2 @@
+export const DEFAULT_HORIZON_YEARS = 30;
+export const DEFAULT_DISCOUNT_RATE = 0.04;

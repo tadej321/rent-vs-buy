@@ -7,6 +7,10 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      '@rent-vs-buy/calculations': path.resolve(
+        __dirname,
+        'packages/calculations/src/index.ts',
+      ),
       '@rent-vs-buy/comparison-engine': path.resolve(
         __dirname,
         'packages/comparison-engine/src/index.ts',
