@@ -1,0 +1,473 @@
+{
+  "form": {
+    "title": "Rent or buy in Slovenia?",
+    "intro": "Tell us about the property and the rent. We'll show the comparison once we have enough to go on.",
+    "region": {
+      "label": "Region",
+      "stats": {
+        "groupLabel": "Regional statistics",
+        "medianSale": {
+          "label": "Median sale"
+        },
+        "medianRent": {
+          "label": "Median rent"
+        },
+        "appreciation": {
+          "label": "Appreciation"
+        },
+        "mortgageRate": {
+          "label": "Mortgage rate"
+        }
+      }
+    },
+    "buy": {
+      "title": "Buy"
+    },
+    "rent": {
+      "title": "Rent",
+      "hint": "More rental details (deposit, agency fee, furnishings) live under More options."
+    },
+    "advanced": {
+      "title": "More options",
+      "show": "Show",
+      "hide": "Hide"
+    },
+    "submit": {
+      "label": "Compare",
+      "rescroll": "Jump to comparison",
+      "disabledHint": "Fill region, price, rent and area to continue."
+    }
+  },
+  "compare": {
+    "frame": {
+      "title": "Rent or buy?",
+      "subtitle": "Slovenia housing calculator"
+    },
+    "share": {
+      "share": "Share link",
+      "copied": "Copied"
+    },
+    "inputs": {
+      "title": "Your inputs",
+      "subtitle": "Enter the basics about the property and the rent.",
+      "editInputs": "Edit inputs",
+      "mode": {
+        "advanced": "Advanced"
+      },
+      "cardAdvanced": {
+        "show": "Show advanced",
+        "hide": "Hide advanced"
+      },
+      "simple": {
+        "purchasePrice": {
+          "label": "Property price",
+          "hint": "Total purchase price after negotiation."
+        },
+        "monthlyRent": {
+          "label": "Monthly rent",
+          "hint": "Rent for a comparable property.",
+          "placeholderHint": "Suggested: €{eur} (ETN median)."
+        },
+        "horizon": {
+          "label": "Time horizon",
+          "years": "{count, plural, one {# year} other {# years}}",
+          "unit": "years"
+        },
+        "region": {
+          "label": "Region"
+        },
+        "municipality": {
+          "label": "Municipality"
+        },
+        "area": {
+          "label": "Usable area"
+        },
+        "propertyType": {
+          "label": "Property type"
+        },
+        "downPayment": {
+          "label": "Down payment",
+          "eurValue": "€{value}"
+        },
+        "primaryResidence": {
+          "label": "Primary residence",
+          "hint": "Capital gains tax is waived when selling your primary residence after 3 years."
+        }
+      },
+      "advanced": {
+        "financing": {
+          "title": "Financing",
+          "subtitle": "Rate, term, insurance, loan costs",
+          "loanTerm": {
+            "label": "Loan term",
+            "unit": "yrs"
+          },
+          "mortgageRate": {
+            "label": "Mortgage rate",
+            "hint": "Default from Bank of Slovenia."
+          },
+          "mortgageRateType": {
+            "label": "Rate type",
+            "fixed": "Fixed",
+            "variable": "Variable"
+          },
+          "originationFee": {
+            "label": "Origination fee"
+          },
+          "mortgageInsurance": {
+            "label": "Mortgage insurance (monthly)"
+          },
+          "financeDownPayment": {
+            "label": "Finance the down payment too",
+            "hint": "Common with insurer-backed loans in Slovenia."
+          }
+        },
+        "closing": {
+          "title": "Closing costs",
+          "subtitle": "Commissions, notary, registry, deposits, furnishing",
+          "agentBuy": {
+            "label": "Agent commission (buy)"
+          },
+          "appraisal": {
+            "label": "Appraisal"
+          },
+          "legal": {
+            "label": "Legal fees"
+          },
+          "notary": {
+            "label": "Notary fee"
+          },
+          "landRegistry": {
+            "label": "Land registry"
+          },
+          "initialFurnishing": {
+            "label": "Initial furnishing (buy)",
+            "hint": "Paid at closing."
+          },
+          "securityDeposit": {
+            "label": "Security deposit",
+            "unit": "mo."
+          },
+          "agencyFee": {
+            "label": "Agency fee",
+            "unit": "mo."
+          },
+          "moveInCosts": {
+            "label": "Move-in costs"
+          },
+          "rentFurnishings": {
+            "label": "Initial furnishings"
+          }
+        },
+        "recurring": {
+          "title": "Recurring costs",
+          "subtitle": "Monthly and annual ongoing items",
+          "insurance": {
+            "label": "Home insurance (% of value)"
+          },
+          "utilities": {
+            "label": "Utilities (monthly)",
+            "hint": "Water, electricity, heating, internet."
+          },
+          "upravnik": {
+            "label": "Building manager (monthly)"
+          },
+          "nuszValue": {
+            "label": "NUSZ – €/point"
+          },
+          "nuszPoints": {
+            "label": "NUSZ – points/m²"
+          },
+          "furnished": {
+            "label": "Furnished"
+          },
+          "rentOperating": {
+            "label": "Operating costs"
+          },
+          "rentUtilities": {
+            "label": "Individual utilities"
+          },
+          "minorMaintenance": {
+            "label": "Minor maintenance (yearly)"
+          }
+        },
+        "maintenance": {
+          "title": "Maintenance",
+          "subtitle": "All-in €/m²/yr, rising with building age",
+          "newRate": {
+            "label": "New-build rate (€/m²/yr)",
+            "hint": "All-in upkeep for a brand-new building of this type."
+          },
+          "agedRate": {
+            "label": "Aged rate (€/m²/yr)",
+            "hint": "All-in upkeep once the building reaches the age cap."
+          },
+          "ageCap": {
+            "label": "Age cap",
+            "unit": "yrs",
+            "hint": "Age at which the rate stops rising."
+          },
+          "buildingAge": {
+            "label": "Building age",
+            "unit": "yrs"
+          }
+        },
+        "exit": {
+          "title": "Exit assumptions",
+          "subtitle": "Selling, moves, deposit return",
+          "agentSell": {
+            "label": "Agent commission"
+          },
+          "earlyRepayment": {
+            "label": "Early repayment fee"
+          },
+          "saleNotary": {
+            "label": "Notary + registry"
+          },
+          "moveFrequency": {
+            "label": "Move frequency",
+            "unit": "yrs",
+            "hint": "Typical years between moves."
+          },
+          "movingCost": {
+            "label": "Cost per move"
+          },
+          "depositDamage": {
+            "label": "Expected deposit deduction (%)",
+            "hint": "5 % typical."
+          }
+        },
+        "macro": {
+          "title": "Macro assumptions",
+          "subtitle": "Inflation, appreciation, discount rate",
+          "appreciation": {
+            "label": "Property appreciation",
+            "hint": "Annual, default from SURS HPI."
+          },
+          "cpi": {
+            "label": "Inflation (CPI)"
+          },
+          "rentIndexation": {
+            "label": "Rent indexation",
+            "hint": "Default = CPI or ETN CAGR."
+          },
+          "nuszGrowth": {
+            "label": "NUSZ growth"
+          },
+          "discountRate": {
+            "label": "Discount rate",
+            "hint": "Opportunity cost for NPV."
+          }
+        },
+        "investment": {
+          "title": "Investment side",
+          "subtitle": "Equity-index return for both households",
+          "buySide": {
+            "title": "Buy"
+          },
+          "rentSide": {
+            "title": "Rent"
+          },
+          "returnRate": {
+            "label": "Expected annual return",
+            "hint": "Nominal, pre-tax."
+          },
+          "yearlyContribution": {
+            "label": "Extra yearly contribution",
+            "hint": "On top of the buy–rent differential."
+          },
+          "startYear": {
+            "label": "Start year"
+          },
+          "endYear": {
+            "label": "End year"
+          },
+          "investDownPayment": {
+            "label": "Invest the down payment",
+            "hint": "Renter invests the cash the buyer locks into the property."
+          }
+        }
+      }
+    },
+    "presets": {
+      "none": "— None —",
+      "saveAs": "Save as",
+      "update": "Update",
+      "rename": "Rename",
+      "cancel": "Cancel",
+      "save": "Save",
+      "namePlaceholder": "Scenario name",
+      "confirmDelete": "Delete preset \"{name}\"?",
+      "updateTitle": "Overwrite \"{name}\" with current inputs"
+    },
+    "furnishedStatus": {
+      "unfurnished": "Unfurnished",
+      "semi_furnished": "Semi-furnished",
+      "furnished": "Furnished"
+    },
+    "municipalities": {
+      "LJ": "Ljubljana",
+      "MB": "Maribor",
+      "KP": "Koper",
+      "KR": "Kranj",
+      "CE": "Celje",
+      "NM": "Novo mesto",
+      "MS": "Murska Sobota",
+      "NG": "Nova Gorica",
+      "VEL": "Velenje",
+      "PT": "Ptuj"
+    },
+    "propertyTypes": {
+      "apartment_resale": "Apartment (resale)",
+      "apartment_new": "Apartment (new build)",
+      "house_resale": "House (resale)",
+      "house_new": "House (new build)"
+    },
+    "results": {
+      "verdict": {
+        "eyebrow": "Your {years}-year outlook",
+        "buyBetter": "Buying is {amount} better over {years} years.",
+        "rentBetter": "Renting is {amount} better over {years} years.",
+        "breakEven": "Break-even in year {year}",
+        "noBreakEven": "No break-even within horizon",
+        "npvHint": "Buy NPV: {buy}  ·  Rent NPV: {rent}"
+      },
+      "totals": {
+        "buy": {
+          "title": "Buy"
+        },
+        "rent": {
+          "title": "Rent"
+        },
+        "netWorthAtN": "Net worth at year {years}",
+        "cashflowOverN": "Total spent over {years} years",
+        "deltaVsOther": "vs the other side"
+      },
+      "chart": {
+        "expenses": {
+          "title": "Yearly expenses",
+          "subtitle": "What you pay each year",
+          "buy": "Buy",
+          "rent": "Rent",
+          "crossover": "Buying cheaper from year {year}",
+          "tooltipYear": "Year {year}"
+        }
+      },
+      "tabs": {
+        "expenses": "Expenses",
+        "yearly": "Year-by-year"
+      },
+      "table": {
+        "year": "Year",
+        "breakEven": "Break-even",
+        "buyExpense": "Buy spend",
+        "rentExpense": "Rent spend",
+        "buyInvest": "Buy invest",
+        "rentInvest": "Rent invest",
+        "difference": "Yearly Δ",
+        "expenses": "Expenses",
+        "investment": "Investment",
+        "contribution": "Invested this year",
+        "subtotal": "This year",
+        "through": "Through year {year}",
+        "spentSoFar": "Spent so far",
+        "investedSoFar": "Portfolio value",
+        "netWorth": "Net worth",
+        "favorsBuy": "Favors buying",
+        "favorsRent": "Favors renting",
+        "tied": "Even"
+      },
+      "breakdowns": {
+        "buy": {
+          "title": "Cost of buying over {years} years",
+          "purchase": "At purchase",
+          "downPayment": "Down payment",
+          "origination": "Bank origination",
+          "agentBuy": "Agent commission",
+          "appraisal": "Appraisal",
+          "legal": "Legal",
+          "notary": "Notary",
+          "landRegistry": "Land registry",
+          "vat": "VAT (9.5 % / 22 %)",
+          "transferTax": "Transfer tax (2 %)",
+          "embedded": "(in price)",
+          "furnishing": "Initial furnishing",
+          "purchaseSubtotal": "Subtotal at purchase",
+          "ongoing": "Ongoing over {years} years",
+          "mortgage": "Mortgage",
+          "recurring": "Maintenance, insurance, utilities",
+          "statutory": "NUSZ + reserve fund",
+          "total": "Total over {years} years"
+        },
+        "rent": {
+          "title": "Cost of renting over {years} years",
+          "moveIn": "At move-in",
+          "securityDeposit": "Security deposit",
+          "agencyFee": "Agency fee",
+          "moveInCosts": "Moving costs",
+          "furnishings": "Initial furnishings",
+          "moveInSubtotal": "Subtotal at move-in",
+          "ongoing": "Ongoing over {years} years",
+          "rent": "Rent",
+          "recurring": "Operating + utilities",
+          "churn": "Moves",
+          "total": "Total over {years} years"
+        },
+        "terminal": {
+          "title": "Net worth at year {years}",
+          "buy": {
+            "title": "Buy",
+            "salePrice": "Sale price",
+            "outstandingLoan": "Outstanding loan",
+            "sellingCosts": "Selling costs",
+            "cgt": "Capital gains tax",
+            "homeEquity": "Home equity (after tax)",
+            "investment": "Investment account (after tax)",
+            "total": "Total"
+          },
+          "rent": {
+            "title": "Rent",
+            "portfolioGross": "Portfolio (gross)",
+            "cgt": "Capital gains tax",
+            "portfolioNet": "Portfolio (net)",
+            "deposit": "Deposit returned",
+            "total": "Total"
+          }
+        }
+      },
+      "howCalculated": {
+        "trigger": "How is this calculated?",
+        "title": "How the comparison is calculated",
+        "subtitle": "Legal sources, data sources, and methodology.",
+        "sections": {
+          "taxes": {
+            "heading": "Taxes & duties",
+            "transferTax": "2 % real-estate transfer tax on resale property.",
+            "vat": "9.5 % / 22 % VAT on new-build property; ZDDV-1 states VAT is included in the advertised price.",
+            "cgt": "Capital gains tax on a sliding scale (25 % → 0 %) by years held; waived on primary residence after 3 years."
+          },
+          "fees": {
+            "heading": "Municipal & notarial fees",
+            "nuszSource": "Municipal ordinances",
+            "nusz": "NUSZ — annual land-use fee; point value and points/m² set by each municipality.",
+            "notarySource": "Slovenian Chamber of Notaries",
+            "notary": "Notary fees per official tariff, proportional to deal value.",
+            "rezervniSource": "Housing Act (SZ-1)",
+            "rezervni": "Mandatory reserve fund for multi-unit buildings, tiered by building age."
+          },
+          "data": {
+            "heading": "Reference data sources",
+            "mortgageRates": "Monthly average mortgage rates (fixed/variable) from Bank of Slovenia.",
+            "appreciation": "Regional House Price Index (SURS HPI).",
+            "rents": "Median rents by municipality and type from GURS ETN.",
+            "cpi": "Consumer Price Index for inflation and indexation."
+          },
+          "method": {
+            "heading": "Method",
+            "body": "Both households project yearly cashflows across the horizon. Whichever side is cheaper in a given year invests the surplus in an after-tax equity-index account; the buyer additionally holds home equity at the end (after sale costs and CGT). The result compares net worth between the two."
+          }
+        }
+      }
+    }
+  }
+}

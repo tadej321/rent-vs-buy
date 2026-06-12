@@ -1,0 +1,26 @@
+{
+  "name": "rent-vs-buy",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "turbo dev",
+    "clean": "turbo clean",
+    "emulators": "turbo run build --filter=functions && firebase emulators:start --import=./firebase-data --export-on-exit",
+    "emulators:dev": "turbo run build --filter=functions && firebase emulators:exec --ui --import=./firebase-data --export-on-exit=./firebase-data \"pnpm --filter functions build:watch\"",
+    "emulators:export": "firebase emulators:export ./firebase-data --project=demo-rent-vs-buy --force",
+    "emulators:stop": "lsof -ti:4000,4400,4500,5001,8080,8085,9099,9199,9299 | xargs kill -9 2>/dev/null; exit 0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "firebase-tools": "^13.29.0",
+    "prettier": "^3.3.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.5.0",
+    "vitest": "^4.1.5"
+  }
+}

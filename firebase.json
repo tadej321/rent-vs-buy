@@ -1,0 +1,25 @@
+{
+  "functions": [
+    {
+      "source": "apps/functions",
+      "runtime": "nodejs20",
+      "codebase": "default",
+      "predeploy": ["pnpm --filter functions build"]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "functions": { "port": 5001 },
+    "firestore": { "port": 8080 },
+    "pubsub": { "port": 8085 },
+    "eventarc": { "port": 9299 },
+    "hub": { "port": 4400 },
+    "logging": { "port": 4500 },
+    "ui": { "enabled": true, "port": 4000 },
+    "singleProjectMode": true
+  }
+}

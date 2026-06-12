@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="WEB_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/node_modules" />
+      <excludeFolder url="file://$MODULE_DIR$/apps/web/node_modules" />
+      <excludeFolder url="file://$MODULE_DIR$/apps/functions/node_modules" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/types/node_modules" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/comparison-engine/node_modules" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/services/node_modules" />
+      <excludeFolder url="file://$MODULE_DIR$/apps/web/.next" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/types/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/services/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/comparison-engine/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/apps/web/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/apps/functions/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/firebase-data" />
+      <excludeFolder url="file://$MODULE_DIR$/coverage" />
+      <excludeFolder url="file://$MODULE_DIR$/out" />
+    </content>
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

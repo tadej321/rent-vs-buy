@@ -1,0 +1,473 @@
+{
+  "form": {
+    "title": "Najem ali nakup v Sloveniji?",
+    "intro": "Vnesite osnovne podatke o nepremičnini in najemnini. Primerjavo prikažemo, ko bo dovolj podatkov.",
+    "region": {
+      "label": "Občina",
+      "stats": {
+        "groupLabel": "Statistika za občino",
+        "medianSale": {
+          "label": "Mediana cene"
+        },
+        "medianRent": {
+          "label": "Mediana najema"
+        },
+        "appreciation": {
+          "label": "Rast cen"
+        },
+        "mortgageRate": {
+          "label": "Obrestna mera"
+        }
+      }
+    },
+    "buy": {
+      "title": "Nakup"
+    },
+    "rent": {
+      "title": "Najem",
+      "hint": "Dodatne podrobnosti najema (varščina, provizija, oprema) so pod Več možnosti."
+    },
+    "advanced": {
+      "title": "Več možnosti",
+      "show": "Pokaži",
+      "hide": "Skrij"
+    },
+    "submit": {
+      "label": "Primerjaj",
+      "rescroll": "Skoči na primerjavo",
+      "disabledHint": "Izberite občino, ceno, najemnino in površino za nadaljevanje."
+    }
+  },
+  "compare": {
+    "frame": {
+      "title": "Najem ali nakup?",
+      "subtitle": "Primerjava za slovenski trg"
+    },
+    "share": {
+      "share": "Deli povezavo",
+      "copied": "Kopirano"
+    },
+    "inputs": {
+      "title": "Vaši podatki",
+      "subtitle": "Vnesite osnovne podatke o nepremičnini in najemu.",
+      "editInputs": "Uredi vnose",
+      "mode": {
+        "advanced": "Napredno"
+      },
+      "cardAdvanced": {
+        "show": "Pokaži napredno",
+        "hide": "Skrij napredno"
+      },
+      "simple": {
+        "purchasePrice": {
+          "label": "Cena nepremičnine",
+          "hint": "Skupna nabavna cena, vključno s pogajanji."
+        },
+        "monthlyRent": {
+          "label": "Mesečna najemnina",
+          "hint": "Najemnina za primerljivo nepremičnino.",
+          "placeholderHint": "Predlog: {eur} € (mediana ETN)."
+        },
+        "horizon": {
+          "label": "Časovno obdobje",
+          "years": "{count, plural, one {# leto} two {# leti} few {# leta} other {# let}}",
+          "unit": "let"
+        },
+        "region": {
+          "label": "Regija"
+        },
+        "municipality": {
+          "label": "Občina"
+        },
+        "area": {
+          "label": "Uporabna površina"
+        },
+        "propertyType": {
+          "label": "Tip nepremičnine"
+        },
+        "downPayment": {
+          "label": "Lastni vložek",
+          "eurValue": "{value} €"
+        },
+        "primaryResidence": {
+          "label": "Glavno prebivališče",
+          "hint": "Davek na kapitalski dobiček se ne obračuna pri prodaji glavnega prebivališča po 3 letih."
+        }
+      },
+      "advanced": {
+        "financing": {
+          "title": "Financiranje",
+          "subtitle": "Obrestna mera, doba, zavarovanje, stroški kredita",
+          "loanTerm": {
+            "label": "Doba kredita",
+            "unit": "let"
+          },
+          "mortgageRate": {
+            "label": "Obrestna mera",
+            "hint": "Privzeto iz BSI."
+          },
+          "mortgageRateType": {
+            "label": "Vrsta obrestne mere",
+            "fixed": "Fiksna",
+            "variable": "Variabilna"
+          },
+          "originationFee": {
+            "label": "Provizija za odobritev"
+          },
+          "mortgageInsurance": {
+            "label": "Zavarovanje kredita (mesečno)"
+          },
+          "financeDownPayment": {
+            "label": "Financiraj tudi lastni vložek",
+            "hint": "Pogosto pri zavarovalniških posojilih v SLO."
+          }
+        },
+        "closing": {
+          "title": "Enkratni stroški",
+          "subtitle": "Provizija, notar, vpisi, kavcija, oprema",
+          "agentBuy": {
+            "label": "Provizija agenta (nakup)"
+          },
+          "appraisal": {
+            "label": "Cenitev"
+          },
+          "legal": {
+            "label": "Pravni stroški"
+          },
+          "notary": {
+            "label": "Notarska taksa"
+          },
+          "landRegistry": {
+            "label": "Vpis v ZK"
+          },
+          "initialFurnishing": {
+            "label": "Začetna oprema (nakup)",
+            "hint": "Plačano ob nakupu."
+          },
+          "securityDeposit": {
+            "label": "Varščina",
+            "unit": "mes."
+          },
+          "agencyFee": {
+            "label": "Agencijska provizija",
+            "unit": "mes."
+          },
+          "moveInCosts": {
+            "label": "Stroški selitve (vstop)"
+          },
+          "rentFurnishings": {
+            "label": "Začetna oprema"
+          }
+        },
+        "recurring": {
+          "title": "Stalni stroški",
+          "subtitle": "Mesečne in letne ponavljajoče se obveznosti",
+          "insurance": {
+            "label": "Zavarovanje stanovanja (% vrednosti)"
+          },
+          "utilities": {
+            "label": "Komunala (mesečno)",
+            "hint": "Voda, elektrika, ogrevanje, internet."
+          },
+          "upravnik": {
+            "label": "Upravnik (mesečno)"
+          },
+          "nuszValue": {
+            "label": "NUSZ – €/točko"
+          },
+          "nuszPoints": {
+            "label": "NUSZ – točk/m²"
+          },
+          "furnished": {
+            "label": "Opremljenost"
+          },
+          "rentOperating": {
+            "label": "Obratovalni stroški"
+          },
+          "rentUtilities": {
+            "label": "Individualna komunala"
+          },
+          "minorMaintenance": {
+            "label": "Manjše popravilo (letno)"
+          }
+        },
+        "maintenance": {
+          "title": "Vzdrževanje",
+          "subtitle": "Vse vključeno €/m²/leto, raste s starostjo stavbe",
+          "newRate": {
+            "label": "Stopnja za novogradnjo (€/m²/leto)",
+            "hint": "Vse vključeno za povsem novo stavbo te vrste."
+          },
+          "agedRate": {
+            "label": "Stopnja za starejšo (€/m²/leto)",
+            "hint": "Vse vključeno, ko stavba doseže mejno starost."
+          },
+          "ageCap": {
+            "label": "Mejna starost",
+            "unit": "let",
+            "hint": "Starost, pri kateri stopnja preneha rasti."
+          },
+          "buildingAge": {
+            "label": "Starost stavbe",
+            "unit": "let"
+          }
+        },
+        "exit": {
+          "title": "Predpostavke ob izstopu",
+          "subtitle": "Prodaja, selitve, kavcija",
+          "agentSell": {
+            "label": "Provizija agenta"
+          },
+          "earlyRepayment": {
+            "label": "Provizija za predčasni odplačilo"
+          },
+          "saleNotary": {
+            "label": "Notar in vpis"
+          },
+          "moveFrequency": {
+            "label": "Pogostost selitev",
+            "unit": "let",
+            "hint": "Tipična doba med selitvami."
+          },
+          "movingCost": {
+            "label": "Strošek selitve (na selitev)"
+          },
+          "depositDamage": {
+            "label": "Pričakovan odbitek od kavcije (%)",
+            "hint": "5 % običajno."
+          }
+        },
+        "macro": {
+          "title": "Makroekonomske predpostavke",
+          "subtitle": "Inflacija, rast cen, diskontna stopnja",
+          "appreciation": {
+            "label": "Rast cen nepremičnin",
+            "hint": "Letno, privzeto iz SURS HPI."
+          },
+          "cpi": {
+            "label": "Inflacija (CPI)"
+          },
+          "rentIndexation": {
+            "label": "Indeksacija najemnine",
+            "hint": "Privzeto = CPI ali ETN CAGR."
+          },
+          "nuszGrowth": {
+            "label": "Rast NUSZ"
+          },
+          "discountRate": {
+            "label": "Diskontna stopnja",
+            "hint": "Oportunitetni strošek za NPV."
+          }
+        },
+        "investment": {
+          "title": "Naložbena stran",
+          "subtitle": "Donos delniškega indeksa za obe strani",
+          "buySide": {
+            "title": "Nakup"
+          },
+          "rentSide": {
+            "title": "Najem"
+          },
+          "returnRate": {
+            "label": "Pričakovan letni donos",
+            "hint": "Nominalno, pred davki."
+          },
+          "yearlyContribution": {
+            "label": "Dodatni letni prispevek",
+            "hint": "Izven razlike med nakupom in najemom."
+          },
+          "startYear": {
+            "label": "Začetno leto"
+          },
+          "endYear": {
+            "label": "Končno leto"
+          },
+          "investDownPayment": {
+            "label": "Investiraj lastni vložek",
+            "hint": "Najemnik vloži znesek, ki bi ga sicer zaklenil v nepremičnino."
+          }
+        }
+      }
+    },
+    "presets": {
+      "none": "— Brez —",
+      "saveAs": "Shrani",
+      "update": "Posodobi",
+      "rename": "Preimenuj",
+      "cancel": "Prekliči",
+      "save": "Shrani",
+      "namePlaceholder": "Ime scenarija",
+      "confirmDelete": "Izbrišem scenarij \"{name}\"?",
+      "updateTitle": "Prepiši \"{name}\" s trenutnimi vnosi"
+    },
+    "furnishedStatus": {
+      "unfurnished": "Neopremljeno",
+      "semi_furnished": "Delno opremljeno",
+      "furnished": "Opremljeno"
+    },
+    "municipalities": {
+      "LJ": "Ljubljana",
+      "MB": "Maribor",
+      "KP": "Koper",
+      "KR": "Kranj",
+      "CE": "Celje",
+      "NM": "Novo mesto",
+      "MS": "Murska Sobota",
+      "NG": "Nova Gorica",
+      "VEL": "Velenje",
+      "PT": "Ptuj"
+    },
+    "propertyTypes": {
+      "apartment_resale": "Stanovanje (rabljeno)",
+      "apartment_new": "Stanovanje (novogradnja)",
+      "house_resale": "Hiša (rabljena)",
+      "house_new": "Hiša (novogradnja)"
+    },
+    "results": {
+      "verdict": {
+        "eyebrow": "Vaš {years}-letni izračun",
+        "buyBetter": "Nakup je za {amount} ugodnejši v {years} letih.",
+        "rentBetter": "Najem je za {amount} ugodnejši v {years} letih.",
+        "breakEven": "Pragmatičen prelom v {year}. letu",
+        "noBreakEven": "Prelomne točke ni",
+        "npvHint": "NPV nakup: {buy}  ·  NPV najem: {rent}"
+      },
+      "totals": {
+        "buy": {
+          "title": "Nakup"
+        },
+        "rent": {
+          "title": "Najem"
+        },
+        "netWorthAtN": "Premoženje po {years} letih",
+        "cashflowOverN": "Skupni odlivi v {years} letih",
+        "deltaVsOther": "v primerjavi z drugo možnostjo"
+      },
+      "chart": {
+        "expenses": {
+          "title": "Letni stroški",
+          "subtitle": "Letni denarni odlivi",
+          "buy": "Nakup",
+          "rent": "Najem",
+          "crossover": "Nakup cenejši od leta {year}",
+          "tooltipYear": "Leto {year}"
+        }
+      },
+      "tabs": {
+        "expenses": "Stroški",
+        "yearly": "Po letih"
+      },
+      "table": {
+        "year": "Leto",
+        "breakEven": "Prelom",
+        "buyExpense": "Nakup – strošek",
+        "rentExpense": "Najem – strošek",
+        "buyInvest": "Nakup – naložba",
+        "rentInvest": "Najem – naložba",
+        "difference": "Letna razlika",
+        "expenses": "Stroški",
+        "investment": "Naložba",
+        "contribution": "Naloženo letos",
+        "subtotal": "Letos",
+        "through": "Do leta {year}",
+        "spentSoFar": "Porabljeno doslej",
+        "investedSoFar": "Vrednost portfelja",
+        "netWorth": "Premoženje",
+        "favorsBuy": "V prid nakupu",
+        "favorsRent": "V prid najemu",
+        "tied": "Izenačeno"
+      },
+      "breakdowns": {
+        "buy": {
+          "title": "Stroški nakupa v {years} letih",
+          "purchase": "Ob nakupu",
+          "downPayment": "Lastni vložek",
+          "origination": "Provizija banke",
+          "agentBuy": "Provizija agenta",
+          "appraisal": "Cenitev",
+          "legal": "Pravni stroški",
+          "notary": "Notar",
+          "landRegistry": "Vpis v ZK",
+          "vat": "DDV (9,5 % / 22 %)",
+          "transferTax": "Davek na promet (2 %)",
+          "embedded": "(v ceni)",
+          "furnishing": "Začetna oprema",
+          "purchaseSubtotal": "Skupaj ob nakupu",
+          "ongoing": "Stalni stroški v {years} letih",
+          "mortgage": "Hipoteka",
+          "recurring": "Vzdrževanje, zavarovanje, komunala",
+          "statutory": "NUSZ in rezervni sklad",
+          "total": "Skupaj v {years} letih"
+        },
+        "rent": {
+          "title": "Stroški najema v {years} letih",
+          "moveIn": "Ob vselitvi",
+          "securityDeposit": "Varščina",
+          "agencyFee": "Provizija agencije",
+          "moveInCosts": "Stroški selitve",
+          "furnishings": "Začetna oprema",
+          "moveInSubtotal": "Skupaj ob vselitvi",
+          "ongoing": "Tekoči stroški v {years} letih",
+          "rent": "Najemnina",
+          "recurring": "Obratovalni stroški + komunala",
+          "churn": "Selitve",
+          "total": "Skupaj v {years} letih"
+        },
+        "terminal": {
+          "title": "Premoženje po {years} letih",
+          "buy": {
+            "title": "Nakup",
+            "salePrice": "Prodajna cena",
+            "outstandingLoan": "Preostali kredit",
+            "sellingCosts": "Stroški prodaje",
+            "cgt": "Davek na kapitalski dobiček",
+            "homeEquity": "Lastniški kapital (po davku)",
+            "investment": "Naložbeni račun (po davku)",
+            "total": "Skupaj"
+          },
+          "rent": {
+            "title": "Najem",
+            "portfolioGross": "Naložbe (bruto)",
+            "cgt": "Davek na kapitalski dobiček",
+            "portfolioNet": "Naložbe (neto)",
+            "deposit": "Vrnjena varščina",
+            "total": "Skupaj"
+          }
+        }
+      },
+      "howCalculated": {
+        "trigger": "Kako se izračuna?",
+        "title": "Kako se izračuna primerjava",
+        "subtitle": "Pravne podlage, viri podatkov in metodologija.",
+        "sections": {
+          "taxes": {
+            "heading": "Davki in dajatve",
+            "transferTax": "2 % davek na promet nepremičnin pri prodaji obstoječe nepremičnine.",
+            "vat": "9,5 % oz. 22 % DDV pri novogradnjah; ZDDV-1 določa, da je DDV vključen v oglaševano ceno.",
+            "cgt": "Davek na kapitalski dobiček po lestvici (25 % → 0 %) v odvisnosti od trajanja lastništva; oproščeno pri prodaji glavnega prebivališča po 3 letih."
+          },
+          "fees": {
+            "heading": "Občinske in notarske takse",
+            "nuszSource": "Občinski odloki",
+            "nusz": "NUSZ — nadomestilo za uporabo stavbnega zemljišča; vrednost točke in število točk/m² določa občina.",
+            "notarySource": "Notarska zbornica Slovenije",
+            "notary": "Notarska taksa po veljavni tarifi, sorazmerna z vrednostjo posla.",
+            "rezervniSource": "Stanovanjski zakon (SZ-1)",
+            "rezervni": "Obvezni rezervni sklad za večstanovanjske stavbe, stopnjevan po starosti stavbe."
+          },
+          "data": {
+            "heading": "Viri referenčnih podatkov",
+            "mortgageRates": "Mesečna povprečja obrestnih mer (fixed/variable) iz BSI tabel.",
+            "appreciation": "Indeks cen stanovanjskih nepremičnin (HPI) po regijah.",
+            "rents": "Mediana najemnin po občinah in tipu iz Evidence trga nepremičnin (GURS).",
+            "cpi": "Indeks cen življenjskih potrebščin (CPI) za inflacijo in indeksacijo."
+          },
+          "method": {
+            "heading": "Metoda",
+            "body": "Obe strani projeciramo letni denarni tok skozi celotno obdobje. Bolj poceni stran v vsakem letu vlaga razliko v delniški indeksni račun po davku; nakupna stran ima pri prodaji v zaključku še lastniški kapital nepremičnine (po davkih in stroških prodaje). Rezultat je primerljiv neto premoženjski položaj obeh strani."
+          }
+        }
+      }
+    }
+  }
+}
