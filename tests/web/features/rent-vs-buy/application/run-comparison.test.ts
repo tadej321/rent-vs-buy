@@ -35,8 +35,6 @@ const buyParams = (overrides: Partial<BuyParameters> = {}): BuyParameters => ({
   appreciationRate: 0.03,
   inflationCpi: 0,
   nuszPointValueGrowthRate: 0,
-  discountRate: 0.04,
-  holdingPeriodYears: 20,
   isPrimaryResidence: true,
   investmentReturnRate: 0.07,
   additionalYearlyInvestment: 0,
@@ -68,8 +66,6 @@ const rentParams = (overrides: Partial<RentParameters> = {}): RentParameters => 
   additionalInvestmentEndYear: 30,
   rentIndexation: 0.02,
   inflationCpi: 0,
-  discountRate: 0.04,
-  holdingPeriodYears: 20,
   ...overrides,
 });
 

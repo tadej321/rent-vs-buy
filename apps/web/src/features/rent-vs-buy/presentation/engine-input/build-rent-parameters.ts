@@ -51,7 +51,5 @@ export function buildRentParameters(inputs: ScenarioInputs, ref: ReferenceData):
 
     rentIndexation: pctToFrac(inputs.ri ?? rentIndexationDefault(ref)),
     inflationCpi: pctToFrac(inputs.cpi ?? ref.cpiInflation.inflationCpi),
-    discountRate: pctToFrac(inputs.dr ?? STATIC_DEFAULTS.discountRate),
-    holdingPeriodYears: horizon,
   };
 }

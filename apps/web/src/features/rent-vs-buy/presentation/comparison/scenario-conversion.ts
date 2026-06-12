@@ -3,8 +3,10 @@ import type { InputsFormValues } from '../inputs/form-shape';
 import { buildBuyParameters } from '../engine-input/build-buy-parameters';
 import { buildRentParameters } from '../engine-input/build-rent-parameters';
 import { buildFormDefaults, formToInputs } from '../inputs/form-shape';
+import { STATIC_DEFAULTS } from '../engine-input/defaults';
 
 const fracToPct = (frac: number): number => frac * 100;
+const pctToFrac = (pct: number): number => pct / 100;
 
 // Build a ComparisonScenario snapshot from current form state — used when
 // the user saves a preset. ref data is needed to fill in the engine-shape
@@ -16,7 +18,8 @@ export function formToScenario(values: InputsFormValues, ref: ReferenceData): Co
   return {
     buy,
     rent,
-    horizon: { years: buy.holdingPeriodYears },
+    horizonYears: values.holdingPeriodYears,
+    discountRate: pctToFrac(values.discountRate ?? STATIC_DEFAULTS.discountRate),
     investmentEnabled: true,
   };
 }
@@ -29,7 +32,7 @@ export function scenarioToForm(scenario: ComparisonScenario, advanced: boolean):
     // simple
     purchasePrice: buy.purchasePrice,
     monthlyRentBase: rent.monthlyRentBase,
-    holdingPeriodYears: buy.holdingPeriodYears,
+    holdingPeriodYears: scenario.horizonYears,
     buyMunicipalityId: buy.municipalityId,
     rentMunicipalityId: rent.municipalityId,
     buyUsableArea: buy.usableArea,
@@ -92,7 +95,7 @@ export function scenarioToForm(scenario: ComparisonScenario, advanced: boolean):
     appreciationRate: fracToPct(buy.appreciationRate),
     inflationCpi: fracToPct(buy.inflationCpi),
     nuszPointValueGrowthRate: fracToPct(buy.nuszPointValueGrowthRate),
-    discountRate: fracToPct(buy.discountRate),
+    discountRate: fracToPct(scenario.discountRate),
     rentIndexation: fracToPct(rent.rentIndexation),
 
     // investment — buy

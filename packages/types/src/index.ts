@@ -2,8 +2,6 @@
 // Anything purely behavioural (classes, functions) belongs in the relevant
 // logic package, not here.
 
-export type { Horizon } from './horizon';
-
 export type { SIRegion, DwellingClass } from './regions';
 
 export {

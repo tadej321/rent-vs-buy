@@ -26,8 +26,6 @@ const baseParams = (overrides: Partial<RentParameters> = {}): RentParameters => 
   additionalInvestmentEndYear: 30,
   rentIndexation: 0,
   inflationCpi: 0,
-  discountRate: 0.04,
-  holdingPeriodYears: 5,
   ...overrides,
 });
 

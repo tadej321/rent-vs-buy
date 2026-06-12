@@ -47,6 +47,4 @@ export type RentParameters = {
   // G — Macro assumptions
   rentIndexation: number;
   inflationCpi: number;
-  discountRate: number;
-  holdingPeriodYears: number;
 };

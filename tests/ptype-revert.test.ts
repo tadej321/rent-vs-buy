@@ -13,8 +13,8 @@ function run(bpt: ScenarioInputs['bpt']) {
   const r = runComparison({
     buy,
     rent,
-    horizon: { years: inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears },
-    discountRate: buy.discountRate,
+    years: inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears,
+    discountRate: STATIC_DEFAULTS.discountRate / 100,
   });
   return { npvBuy: r.npvBuy, npvRent: r.npvRent, breakEvenYear: r.breakEvenYear };
 }

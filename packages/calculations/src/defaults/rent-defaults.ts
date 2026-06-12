@@ -1,5 +1,5 @@
 import type { RentParameters } from '@rent-vs-buy/types';
-import { DEFAULT_HORIZON_YEARS, DEFAULT_DISCOUNT_RATE } from './shared-defaults';
+import { DEFAULT_HORIZON_YEARS } from './shared-defaults';
 
 // Full-snapshot defaults. All rate fields are fractions (0.2 = 20%).
 // Fields tagged [snapshot] are seeded from live reference data as of 2026-06-12.
@@ -32,8 +32,4 @@ export const DEFAULT_RENT_PARAMETERS: RentParameters = {
 
   rentIndexation: 0.025, // [snapshot] CPI (rent growth anchors to CPI)
   inflationCpi: 0.025,   // [snapshot] CPI reference
-
-  // Retained until Phase 6 removes them from the type.
-  holdingPeriodYears: DEFAULT_HORIZON_YEARS,
-  discountRate: DEFAULT_DISCOUNT_RATE,
 };

@@ -76,8 +76,6 @@ export function buildBuyParameters(inputs: ScenarioInputs, ref: ReferenceData): 
     appreciationRate: pctToFrac(inputs.apr ?? appreciationRateDefault(ref, municipalityId)),
     inflationCpi: pctToFrac(inputs.cpi ?? ref.cpiInflation.inflationCpi),
     nuszPointValueGrowthRate: pctToFrac(inputs.npg ?? STATIC_DEFAULTS.nuszPointValueGrowthRate),
-    discountRate: pctToFrac(inputs.dr ?? STATIC_DEFAULTS.discountRate),
-    holdingPeriodYears: horizon,
     isPrimaryResidence: inputs.pr ?? true,
 
     // The ref value is already a fraction (e.g. 0.075); only the user override

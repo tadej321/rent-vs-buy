@@ -64,8 +64,6 @@ export type BuyParameters = {
   appreciationRate: number;
   inflationCpi: number;
   nuszPointValueGrowthRate: number;
-  discountRate: number;
-  holdingPeriodYears: number;
   isPrimaryResidence: boolean;
 
   // G — Buy-side investment leg
