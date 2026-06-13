@@ -4,21 +4,24 @@ import { useTranslations } from 'next-intl';
 import type { ComparisonResult } from '@rent-vs-buy/types';
 import { Badge } from '@/shared/ui/badge';
 import { InputsDrawerTrigger } from '../inputs/inputs-drawer-trigger';
+import { useEur0 } from '../use-formatters';
 
 interface VerdictHeroProps {
   result: ComparisonResult;
   horizonYears: number;
 }
 
-const eur0 = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-
 export function VerdictHero({ result, horizonYears }: VerdictHeroProps) {
   const t = useTranslations('compare.results.verdict');
-  const npvDelta = result.npvBuy - result.npvRent;
-  // npvBuy / npvRent are cashflows (negative when costly). The cheaper side
-  // has the LARGER (less negative) NPV. If npvBuy > npvRent → buying is cheaper.
-  const buyWins = npvDelta > 0;
-  const magnitude = Math.abs(npvDelta);
+  const eur0 = useEur0();
+  // Expenses-first headline: the winner is the side that spends less cash over
+  // the horizon — the SAME metric the totals cards emphasise, so the verdict and
+  // the emphasised card can never contradict each other. The discounted NPV is
+  // kept as the secondary detail line below, not as the headline decision.
+  const buySpent = result.buyTerminalWealth.cumulativeCashflowPaid;
+  const rentSpent = result.rentTerminalWealth.cumulativeCashflowPaid;
+  const buyWins = buySpent <= rentSpent;
+  const magnitude = Math.abs(buySpent - rentSpent);
   const verdictKey = buyWins ? 'buyBetter' : 'rentBetter';
   return (
     <section className="rounded-lg border border-border bg-card p-6 shadow-card">

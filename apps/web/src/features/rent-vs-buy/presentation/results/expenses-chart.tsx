@@ -14,6 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useEur0, useEurCompact } from '../use-formatters';
 
 interface ExpensesChartProps {
   result: ComparisonResult;
@@ -22,16 +23,10 @@ interface ExpensesChartProps {
 const BUY = '#4F46E5';
 const RENT = '#0D9488';
 
-const compact = new Intl.NumberFormat('sl-SI', {
-  style: 'currency',
-  currency: 'EUR',
-  notation: 'compact',
-  maximumFractionDigits: 1,
-});
-const eur0 = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-
 export function ExpensesChart({ result }: ExpensesChartProps) {
   const t = useTranslations('compare.results.chart');
+  const eur0 = useEur0();
+  const compact = useEurCompact();
   const data = useMemo(
     () => result.series.map((s) => ({ year: s.year, buy: s.buyCashflow, rent: s.rentCashflow })),
     [result.series],
@@ -75,7 +70,10 @@ export function ExpensesChart({ result }: ExpensesChartProps) {
             <Tooltip
               cursor={{ stroke: '#0F172A', strokeOpacity: 0.1 }}
               contentStyle={{ borderRadius: 8, border: '1px solid #E2E8F0', fontSize: 12, padding: 8, fontFamily: 'var(--font-mono)' }}
-              formatter={(value, name) => [eur0.format(Math.round(Number(value))), String(name)]}
+              formatter={(value, name) => [
+                eur0.format(Math.round(Number(value))),
+                name === 'buy' ? t('expenses.buy') : t('expenses.rent'),
+              ]}
               labelFormatter={(year) => t('expenses.tooltipYear', { year })}
             />
             <Legend align="left" verticalAlign="top" iconType="plainline" wrapperStyle={{ fontSize: 12, paddingBottom: 8 }} formatter={(name) => (name === 'buy' ? t('expenses.buy') : t('expenses.rent'))} />

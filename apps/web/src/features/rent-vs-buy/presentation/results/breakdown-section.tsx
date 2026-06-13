@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/shared/ui/collapsible';
 import { cn } from '@/shared/lib/cn';
+import { useEur0 } from '../use-formatters';
 
 type Tone = 'neutral' | 'buy' | 'rent';
 
@@ -56,14 +57,13 @@ interface LineProps {
   formatter?: (v: number) => string;
 }
 
-const defaultFmt = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-
 export function BreakdownLine({ label, value, emphasis, formatter }: LineProps) {
+  const eur0 = useEur0();
   return (
     <div className={cn('flex items-baseline justify-between gap-3 py-1.5 text-sm', emphasis && 'border-t border-border pt-3 font-semibold')}>
       <span className="text-muted-foreground">{label}</span>
       <span className="font-mono tabular-nums text-foreground">
-        {(formatter ?? ((v: number) => defaultFmt.format(Math.round(v))))(value)}
+        {(formatter ?? ((v: number) => eur0.format(Math.round(v))))(value)}
       </span>
     </div>
   );

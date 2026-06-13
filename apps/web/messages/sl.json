@@ -47,6 +47,10 @@
       "share": "Deli povezavo",
       "copied": "Kopirano"
     },
+    "sections": {
+      "inputs": "Vnosi",
+      "results": "Rezultati"
+    },
     "inputs": {
       "title": "Vaši podatki",
       "subtitle": "Vnesite osnovne podatke o nepremičnini in najemu.",
@@ -66,7 +70,8 @@
         "monthlyRent": {
           "label": "Mesečna najemnina",
           "hint": "Najemnina za primerljivo nepremičnino.",
-          "placeholderHint": "Predlog: {eur} € (mediana ETN)."
+          "placeholderHint": "Predlog: {eur} € (mediana ETN).",
+          "unit": "€/mes"
         },
         "horizon": {
           "label": "Časovno obdobje",
@@ -119,12 +124,12 @@
           },
           "financeDownPayment": {
             "label": "Financiraj tudi lastni vložek",
-            "hint": "Pogosto pri zavarovalniških posojilih v SLO."
+            "hint": "Pogosto pri zavarovalniških posojilih v Sloveniji."
           }
         },
         "closing": {
           "title": "Enkratni stroški",
-          "subtitle": "Provizija, notar, vpisi, kavcija, oprema",
+          "subtitle": "Provizija, notar, vpisi, varščina, oprema",
           "agentBuy": {
             "label": "Provizija agenta (nakup)"
           },
@@ -214,12 +219,12 @@
         },
         "exit": {
           "title": "Predpostavke ob izstopu",
-          "subtitle": "Prodaja, selitve, kavcija",
+          "subtitle": "Prodaja, selitve, varščina",
           "agentSell": {
             "label": "Provizija agenta"
           },
           "earlyRepayment": {
-            "label": "Provizija za predčasni odplačilo"
+            "label": "Provizija za predčasno odplačilo"
           },
           "saleNotary": {
             "label": "Notar in vpis"
@@ -233,7 +238,7 @@
             "label": "Strošek selitve (na selitev)"
           },
           "depositDamage": {
-            "label": "Pričakovan odbitek od kavcije (%)",
+            "label": "Pričakovan odbitek od varščine (%)",
             "hint": "5 % običajno."
           }
         },
@@ -294,6 +299,7 @@
       "saveAs": "Shrani",
       "update": "Posodobi",
       "rename": "Preimenuj",
+      "delete": "Izbriši",
       "cancel": "Prekliči",
       "save": "Shrani",
       "namePlaceholder": "Ime scenarija",
@@ -326,10 +332,10 @@
     "results": {
       "verdict": {
         "eyebrow": "Vaš {years}-letni izračun",
-        "buyBetter": "Nakup je za {amount} ugodnejši v {years} letih.",
-        "rentBetter": "Najem je za {amount} ugodnejši v {years} letih.",
-        "breakEven": "Pragmatičen prelom v {year}. letu",
-        "noBreakEven": "Prelomne točke ni",
+        "buyBetter": "Nakup je za <amount></amount> ugodnejši v {years} letih.",
+        "rentBetter": "Najem je za <amount></amount> ugodnejši v {years} letih.",
+        "breakEven": "Prelom v {year}. letu",
+        "noBreakEven": "Prelomne točke ni v izbranem obdobju",
         "npvHint": "NPV nakup: {buy}  ·  NPV najem: {rent}"
       },
       "totals": {
@@ -369,7 +375,7 @@
         "investment": "Naložba",
         "contribution": "Naloženo letos",
         "subtotal": "Letos",
-        "through": "Do leta {year}",
+        "through": "Do {year}. leta",
         "spentSoFar": "Porabljeno doslej",
         "investedSoFar": "Vrednost portfelja",
         "netWorth": "Premoženje",
@@ -389,7 +395,7 @@
           "notary": "Notar",
           "landRegistry": "Vpis v ZK",
           "vat": "DDV (9,5 % / 22 %)",
-          "transferTax": "Davek na promet (2 %)",
+          "transferTax": "Davek na promet nepremičnin (2 %)",
           "embedded": "(v ceni)",
           "furnishing": "Začetna oprema",
           "purchaseSubtotal": "Skupaj ob nakupu",
@@ -464,10 +470,13 @@
           },
           "method": {
             "heading": "Metoda",
-            "body": "Obe strani projeciramo letni denarni tok skozi celotno obdobje. Bolj poceni stran v vsakem letu vlaga razliko v delniški indeksni račun po davku; nakupna stran ima pri prodaji v zaključku še lastniški kapital nepremičnine (po davkih in stroških prodaje). Rezultat je primerljiv neto premoženjski položaj obeh strani."
+            "body": "Za obe strani projiciramo letni denarni tok skozi celotno obdobje. Cenejša stran v vsakem letu vlaga razliko v delniški indeksni račun po davku; nakupna stran ima pri prodaji ob koncu še lastniški kapital nepremičnine (po davkih in stroških prodaje). Rezultat je primerljiv neto premoženjski položaj obeh strani."
           }
         }
       }
     }
+  },
+  "common": {
+    "close": "Zapri"
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormContext } from 'react-hook-form';
+import { useLocale } from 'next-intl';
 import { Label } from '@/shared/ui/label';
 import { Input } from '@/shared/ui/input';
 import type { InputsFormValues } from '../../form-shape';
@@ -15,6 +16,7 @@ interface PercentFieldProps {
 
 export function PercentField({ name, label, hint, placeholder, step = 0.1 }: PercentFieldProps) {
   const { register } = useFormContext<InputsFormValues>();
+  const locale = useLocale();
   const id = `field-${name}`;
   return (
     <div className="space-y-1.5">
@@ -25,7 +27,7 @@ export function PercentField({ name, label, hint, placeholder, step = 0.1 }: Per
           type="number"
           inputMode="decimal"
           step={step}
-          placeholder={placeholder !== undefined ? formatPercent(placeholder) : undefined}
+          placeholder={placeholder !== undefined ? placeholder.toLocaleString(locale, { maximumFractionDigits: 2 }) : undefined}
           className="pr-9 font-mono tabular-nums"
           {...register(name, {
             setValueAs: (v) => (v === '' || v === null || v === undefined ? null : Number(v)),
@@ -36,8 +38,4 @@ export function PercentField({ name, label, hint, placeholder, step = 0.1 }: Per
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
-}
-
-function formatPercent(value: number): string {
-  return value.toLocaleString('sl-SI', { maximumFractionDigits: 2 });
 }

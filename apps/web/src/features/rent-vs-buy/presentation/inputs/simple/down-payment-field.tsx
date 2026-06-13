@@ -1,7 +1,7 @@
 'use client';
 
 import { Controller, useFormContext } from 'react-hook-form';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Label } from '@/shared/ui/label';
 import { Slider } from '@/shared/ui/slider';
 import { Input } from '@/shared/ui/input';
@@ -9,6 +9,7 @@ import type { InputsFormValues } from '../form-shape';
 
 export function DownPaymentField() {
   const t = useTranslations('compare.inputs.simple');
+  const locale = useLocale();
   const { control, watch } = useFormContext<InputsFormValues>();
   const price = watch('purchasePrice') || 0;
   return (
@@ -22,7 +23,7 @@ export function DownPaymentField() {
             <div className="flex items-baseline justify-between">
               <Label htmlFor="downPaymentPct">{t('downPayment.label')}</Label>
               <span className="font-mono text-sm tabular-nums text-muted-foreground">
-                {t('downPayment.eurValue', { value: eurValue.toLocaleString('sl-SI') })}
+                {t('downPayment.eurValue', { value: eurValue.toLocaleString(locale) })}
               </span>
             </div>
             <div className="flex items-center gap-3">

@@ -132,10 +132,10 @@ export function PresetBar({ referenceData }: PresetBarProps) {
           <Button size="sm" variant="ghost" onClick={handleUpdate} title={t('updateTitle', { name: selected.name })}>
             {t('update')}
           </Button>
-          <Button size="sm" variant="ghost" onClick={startRenaming}>
+          <Button size="sm" variant="ghost" onClick={startRenaming} aria-label={t('rename')} title={t('rename')}>
             <Pencil className="h-3.5 w-3.5" />
           </Button>
-          <Button size="sm" variant="ghost" onClick={handleDelete} className="text-[color:var(--color-deficit)] hover:text-[color:var(--color-deficit)]">
+          <Button size="sm" variant="ghost" onClick={handleDelete} aria-label={t('delete')} title={t('delete')} className="text-[color:var(--color-deficit)] hover:text-[color:var(--color-deficit)]">
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
         </>

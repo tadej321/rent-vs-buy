@@ -10,14 +10,11 @@ import type {
 import { AnimatedCollapse } from '@/shared/ui/animated-collapse';
 import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/lib/cn';
+import { useEurHelpers } from '../use-formatters';
 
 interface YearlyBreakdownTableProps {
   result: ExtendedComparisonResult;
 }
-
-const eur0 = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-const fmt = (v: number) => eur0.format(Math.round(v));
-const fmtZero = (v: number) => (Math.round(v) === 0 ? '—' : fmt(v));
 
 export function YearlyBreakdownTable({ result }: YearlyBreakdownTableProps) {
   const t = useTranslations('compare.results.table');
@@ -78,6 +75,7 @@ function YearRow({
   onToggle: () => void;
 }) {
   const t = useTranslations('compare.results.table');
+  const { fmt, fmtZero } = useEurHelpers();
   // Annual cost gap: positive when buying costs less than renting this year.
   // The break-even badge marks the first year this turns positive.
   const delta = row.rent.expenseTotal - row.buy.expenseTotal;
@@ -147,6 +145,7 @@ function YearDetailPanel({ row }: { row: YearlyDetail }) {
   const tt = useTranslations('compare.results.totals');
   const tb = useTranslations('compare.results.breakdowns.buy');
   const tr = useTranslations('compare.results.breakdowns.rent');
+  const { fmt } = useEurHelpers();
 
   // The verdict here is cumulative — through year N, which side has cost less in
   // total. This can lag the per-year break-even badge: buying often turns
@@ -265,6 +264,7 @@ function Line({
   muteZero?: boolean;
   muted?: boolean;
 }) {
+  const { fmt, fmtZero } = useEurHelpers();
   return (
     <div
       className={cn(

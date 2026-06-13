@@ -3,13 +3,12 @@
 import { useTranslations } from 'next-intl';
 import type { ComparisonResult } from '@rent-vs-buy/types';
 import { cn } from '@/shared/lib/cn';
+import { useEur0 } from '../use-formatters';
 
 interface TotalsCardsProps {
   result: ComparisonResult;
   horizonYears: number;
 }
-
-const eur0 = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
 export function TotalsCards({ result, horizonYears }: TotalsCardsProps) {
   const t = useTranslations('compare.results.totals');
@@ -78,6 +77,7 @@ const HEADING_BY_TONE: Record<Tone, string> = {
 };
 
 function SideCard({ tone, title, spendingLabel, spending, netWorthLabel, netWorth, emphasized, delta, deltaLabel }: SideCardProps) {
+  const eur0 = useEur0();
   return (
     <div
       className={cn(
@@ -91,7 +91,7 @@ function SideCard({ tone, title, spendingLabel, spending, netWorthLabel, netWort
         <h3 className={cn('text-sm font-semibold', HEADING_BY_TONE[tone])}>{title}</h3>
         {delta !== null ? (
           <span className="rounded-full bg-[color:var(--color-profit)]/10 px-2 py-0.5 text-xs font-medium text-[color:var(--color-profit)]">
-            +{new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(delta)}{' '}
+            +{eur0.format(delta)}{' '}
             {deltaLabel}
           </span>
         ) : null}
@@ -105,6 +105,7 @@ function SideCard({ tone, title, spendingLabel, spending, netWorthLabel, netWort
 }
 
 function Metric({ label, value, bigger, muted }: { label: string; value: number; bigger?: boolean; muted?: boolean }) {
+  const eur0 = useEur0();
   return (
     <div>
       <p className="text-xs text-muted-foreground">{label}</p>

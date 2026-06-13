@@ -3,16 +3,16 @@
 import { useTranslations } from 'next-intl';
 import type { RentBreakdowns } from '@/features/rent-vs-buy/application/run-comparison';
 import { BreakdownLine, BreakdownSection } from './breakdown-section';
+import { useEur0 } from '../use-formatters';
 
 interface CostsOfRentingSectionProps {
   breakdowns: RentBreakdowns;
   horizonYears: number;
 }
 
-const eur0 = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-
 export function CostsOfRentingSection({ breakdowns, horizonYears }: CostsOfRentingSectionProps) {
   const t = useTranslations('compare.results.breakdowns.rent');
+  const eur0 = useEur0();
   const { moveIn, rentTotal, recurringTotal, churnTotal } = breakdowns;
   const summary = moveIn.total + rentTotal + recurringTotal + churnTotal;
   return (

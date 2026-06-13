@@ -3,9 +3,9 @@
     "title": "Rent or buy in Slovenia?",
     "intro": "Tell us about the property and the rent. We'll show the comparison once we have enough to go on.",
     "region": {
-      "label": "Region",
+      "label": "Municipality",
       "stats": {
-        "groupLabel": "Regional statistics",
+        "groupLabel": "Municipality statistics",
         "medianSale": {
           "label": "Median sale"
         },
@@ -35,7 +35,7 @@
     "submit": {
       "label": "Compare",
       "rescroll": "Jump to comparison",
-      "disabledHint": "Fill region, price, rent and area to continue."
+      "disabledHint": "Fill in municipality, price, rent and area to continue."
     }
   },
   "compare": {
@@ -46,6 +46,10 @@
     "share": {
       "share": "Share link",
       "copied": "Copied"
+    },
+    "sections": {
+      "inputs": "Inputs",
+      "results": "Results"
     },
     "inputs": {
       "title": "Your inputs",
@@ -66,7 +70,8 @@
         "monthlyRent": {
           "label": "Monthly rent",
           "hint": "Rent for a comparable property.",
-          "placeholderHint": "Suggested: €{eur} (ETN median)."
+          "placeholderHint": "Suggested: €{eur} (ETN median).",
+          "unit": "€/mo"
         },
         "horizon": {
           "label": "Time horizon",
@@ -294,6 +299,7 @@
       "saveAs": "Save as",
       "update": "Update",
       "rename": "Rename",
+      "delete": "Delete",
       "cancel": "Cancel",
       "save": "Save",
       "namePlaceholder": "Scenario name",
@@ -326,8 +332,8 @@
     "results": {
       "verdict": {
         "eyebrow": "Your {years}-year outlook",
-        "buyBetter": "Buying is {amount} better over {years} years.",
-        "rentBetter": "Renting is {amount} better over {years} years.",
+        "buyBetter": "Buying is <amount></amount> better over {years} years.",
+        "rentBetter": "Renting is <amount></amount> better over {years} years.",
         "breakEven": "Break-even in year {year}",
         "noBreakEven": "No break-even within horizon",
         "npvHint": "Buy NPV: {buy}  ·  Rent NPV: {rent}"
@@ -469,5 +475,8 @@
         }
       }
     }
+  },
+  "common": {
+    "close": "Close"
   }
 }

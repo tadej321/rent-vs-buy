@@ -22,7 +22,8 @@ export function MonthlyRentField({ referenceData }: MonthlyRentFieldProps) {
   const median = medianRentPerM2Default(referenceData, municipalityId, rentalType);
   // Mirror the engine's fallback (build-rent-parameters): median × area when the
   // reference median is available, otherwise the static default — never empty.
-  const rentFromRef = area > 0 && median > 0 ? Math.round(median * area) : STATIC_DEFAULTS.monthlyRentBase;
+  const hasRefMedian = area > 0 && median > 0;
+  const rentFromRef = hasRefMedian ? Math.round(median * area) : STATIC_DEFAULTS.monthlyRentBase;
   const placeholder = String(rentFromRef);
 
   return (
@@ -41,9 +42,9 @@ export function MonthlyRentField({ referenceData }: MonthlyRentFieldProps) {
             setValueAs: (v) => (v === '' || v === null || v === undefined ? null : Number(v)),
           })}
         />
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">€/mes</span>
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">{t('monthlyRent.unit')}</span>
       </div>
-      <p className="text-xs text-muted-foreground">{placeholder ? t('monthlyRent.placeholderHint', { eur: placeholder }) : t('monthlyRent.hint')}</p>
+      <p className="text-xs text-muted-foreground">{hasRefMedian ? t('monthlyRent.placeholderHint', { eur: placeholder }) : t('monthlyRent.hint')}</p>
     </div>
   );
 }

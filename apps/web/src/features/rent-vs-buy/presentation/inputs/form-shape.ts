@@ -152,16 +152,22 @@ export function buildFormDefaults(): InputsFormValues {
   };
 }
 
+// number|null fields registered with valueAsNumber yield NaN when the user
+// clears the input. NaN passes through `?? default` unchanged (NaN ?? x === NaN)
+// and then poisons the projection (e.g. `for (year <= NaN)` never runs), so map
+// any non-finite value to undefined here to let the downstream defaults apply.
+const finite = (n: number): number | undefined => (Number.isFinite(n) ? n : undefined);
+
 export function formToInputs(values: InputsFormValues): ScenarioInputs {
   // Nulls drop to undefined — meaning "use ref-data default".
   const out: ScenarioInputs = {
     p: values.purchasePrice ?? undefined,
     r: values.monthlyRentBase ?? undefined,
-    h: values.holdingPeriodYears,
+    h: finite(values.holdingPeriodYears),
     bm: values.buyMunicipalityId,
     rm: values.rentMunicipalityId,
-    bua: values.buyUsableArea,
-    rua: values.rentUsableArea,
+    bua: finite(values.buyUsableArea),
+    rua: finite(values.rentUsableArea),
     bpt: values.buyPropertyType,
     rpt: values.rentPropertyType,
     dp: values.downPaymentPct,
