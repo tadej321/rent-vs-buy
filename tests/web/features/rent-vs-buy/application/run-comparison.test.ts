@@ -37,9 +37,7 @@ const buyParams = (overrides: Partial<BuyParameters> = {}): BuyParameters => ({
   nuszPointValueGrowthRate: 0,
   isPrimaryResidence: true,
   investmentReturnRate: 0.07,
-  additionalYearlyInvestment: 0,
-  additionalInvestmentStartYear: 1,
-  additionalInvestmentEndYear: 30,
+  minimumYearlyInvestment: 0,
   ...overrides,
 });
 
@@ -61,9 +59,7 @@ const rentParams = (overrides: Partial<RentParameters> = {}): RentParameters => 
   expectedDamageDeductionPct: 0,
   investmentReturnRate: 0.07,
   investDownPayment: true,
-  additionalYearlyInvestment: 0,
-  additionalInvestmentStartYear: 1,
-  additionalInvestmentEndYear: 30,
+  minimumYearlyInvestment: 0,
   rentIndexation: 0.02,
   inflationCpi: 0,
   ...overrides,
@@ -175,46 +171,49 @@ describe('runComparison', () => {
     );
   });
 
-  it('contributes additional yearly investment inside the window', () => {
-    const base = runComparison({
-      buy: buyParams(),
+  it('floors a side investment at minimumYearlyInvestment during its expensive years', () => {
+    // Rent is trivially cheap, so buying is the more expensive option every
+    // year and the buyer would normally invest nothing. The €1,000 floor makes
+    // the buyer keep investing; with a 0% return it accrues to €3,000 by year 3.
+    const result = runComparison({
+      buy: buyParams({ investmentReturnRate: 0, minimumYearlyInvestment: 1_000 }),
+      rent: rentParams({
+        monthlyRentBase: 1,
+        rentIndexation: 0,
+        investDownPayment: false,
+        investmentReturnRate: 0,
+      }),
+      years: 3,
+      discountRate: 0,
+    });
+
+    expect(result.investmentSeries[1]!.buyContribution).toBeCloseTo(1_000, 6);
+    expect(result.investmentSeries[3]!.buyContribution).toBeCloseTo(1_000, 6);
+    expect(result.investmentSeries[3]!.buyBalanceGross).toBeCloseTo(3_000, 6);
+  });
+
+  it('does not cap the cheaper side: the differential wins when larger than the floor', () => {
+    // Default params make the buyer the cheaper side early on, so the buyer
+    // invests its (sizeable) surplus. A tiny €1 floor must not change that.
+    const withFloor = runComparison({
+      buy: buyParams({ investmentReturnRate: 0, minimumYearlyInvestment: 1 }),
       rent: rentParams({ investDownPayment: false, investmentReturnRate: 0 }),
       years: 3,
       discountRate: 0,
     });
-    const withExtra = runComparison({
-      buy: buyParams(),
-      rent: rentParams({
-        investDownPayment: false,
-        investmentReturnRate: 0,
-        additionalYearlyInvestment: 1_000,
-        additionalInvestmentStartYear: 1,
-        additionalInvestmentEndYear: 3,
-      }),
+    const noFloor = runComparison({
+      buy: buyParams({ investmentReturnRate: 0, minimumYearlyInvestment: 0 }),
+      rent: rentParams({ investDownPayment: false, investmentReturnRate: 0 }),
       years: 3,
       discountRate: 0,
     });
 
-    const baseRent = base.investmentSeries[3]!.rentBalanceGross;
-    const extraRent = withExtra.investmentSeries[3]!.rentBalanceGross;
-    expect(extraRent - baseRent).toBeCloseTo(3_000, 6);
-  });
-
-  it('does not contribute additional yearly investment outside the window', () => {
-    const result = runComparison({
-      buy: buyParams(),
-      rent: rentParams({
-        investDownPayment: false,
-        additionalYearlyInvestment: 1_000,
-        additionalInvestmentStartYear: 5,
-        additionalInvestmentEndYear: 10,
-        investmentReturnRate: 0,
-      }),
-      years: 4,
-      discountRate: 0,
-    });
-
-    expect(result.investmentSeries[4]!.rentContribution).toBe(0);
+    expect(withFloor.investmentSeries[3]!.buyBalanceGross).toBeCloseTo(
+      noFloor.investmentSeries[3]!.buyBalanceGross,
+      6,
+    );
+    // Far above 3 years of the €1 floor (€3): the differential is what accrued.
+    expect(withFloor.investmentSeries[3]!.buyBalanceGross).toBeGreaterThan(3);
   });
 
   it('computes NPV at zero discount as a finite number', () => {

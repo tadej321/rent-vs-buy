@@ -37,12 +37,12 @@ export type RentParameters = {
   // buyer's purchase-side outflow. Models a household that would not
   // actually invest the down-payment-equivalent if they rented.
   investDownPayment: boolean;
-  // Additional yearly contribution to the rent-side equity account only.
-  // Contributed inside [additionalInvestmentStartYear, additionalInvestmentEndYear]
-  // (both clamped into the horizon by the calculator).
-  additionalYearlyInvestment: number;
-  additionalInvestmentStartYear: number;
-  additionalInvestmentEndYear: number;
+  // Floor on the rent-side equity contribution each year: the renter invests
+  // max(rent-vs-buy surplus, minimumYearlyInvestment). It keeps the renter
+  // investing during the years renting is the more expensive option (when the
+  // surplus is zero) instead of pausing entirely. Default 0 reproduces the pure
+  // invest-the-differential comparison.
+  minimumYearlyInvestment: number;
 
   // G — Macro assumptions
   rentIndexation: number;

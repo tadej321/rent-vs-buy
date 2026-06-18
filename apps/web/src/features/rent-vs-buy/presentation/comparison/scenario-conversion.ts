@@ -100,16 +100,12 @@ export function scenarioToForm(scenario: ComparisonScenario, advanced: boolean):
 
     // investment — buy
     buyInvestmentReturnRate: fracToPct(buy.investmentReturnRate),
-    buyAdditionalYearlyInvestment: buy.additionalYearlyInvestment,
-    buyAdditionalInvestmentStartYear: buy.additionalInvestmentStartYear,
-    buyAdditionalInvestmentEndYear: buy.additionalInvestmentEndYear,
+    buyMinimumYearlyInvestment: buy.minimumYearlyInvestment,
 
     // investment — rent
     rentInvestmentReturnRate: fracToPct(rent.investmentReturnRate),
     rentInvestDownPayment: rent.investDownPayment,
-    rentAdditionalYearlyInvestment: rent.additionalYearlyInvestment,
-    rentAdditionalInvestmentStartYear: rent.additionalInvestmentStartYear,
-    rentAdditionalInvestmentEndYear: rent.additionalInvestmentEndYear,
+    rentMinimumYearlyInvestment: rent.minimumYearlyInvestment,
   };
 }
 

@@ -9,7 +9,7 @@ export type ComparisonScenario = {
   investmentEnabled: boolean;
 };
 
-export const SAVED_PRESET_SCHEMA_VERSION = 2 as const;
+export const SAVED_PRESET_SCHEMA_VERSION = 3 as const;
 
 export type SavedPreset = {
   id: string;

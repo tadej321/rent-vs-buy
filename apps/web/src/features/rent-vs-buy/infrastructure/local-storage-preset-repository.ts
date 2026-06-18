@@ -51,54 +51,87 @@ export class LocalStoragePresetRepository implements PresetRepository {
 
 function migrateToCurrentVersion(value: unknown): SavedPreset | null {
   if (typeof value !== 'object' || value === null) return null;
-  const p = value as Record<string, unknown>;
+  let p = value as Record<string, unknown>;
 
-  if (p.schemaVersion === SAVED_PRESET_SCHEMA_VERSION) {
-    return isValidStoredPreset(p) ? (p as unknown as SavedPreset) : null;
-  }
-
-  // v1 → v2: extract horizonYears and discountRate from nested buy params
-  // and strip holdingPeriodYears/discountRate/horizon from buy/rent.
+  // Migrations chain forward one version at a time, so a v1 preset flows
+  // v1 → v2 → v3 before the final validity check.
   if (p.schemaVersion === 1) {
-    const scenario = p.scenario as Record<string, unknown> | undefined;
-    if (typeof scenario !== 'object' || scenario === null) return null;
-
-    const buy = scenario.buy as Record<string, unknown> | undefined;
-    const horizonObj = scenario.horizon as { years?: number } | undefined;
-    const horizonYears =
-      typeof horizonObj?.years === 'number'
-        ? horizonObj.years
-        : typeof (buy as Record<string, unknown> | undefined)?.holdingPeriodYears === 'number'
-          ? ((buy as Record<string, unknown>).holdingPeriodYears as number)
-          : 30;
-    const discountRate =
-      typeof (buy as Record<string, unknown> | undefined)?.discountRate === 'number'
-        ? ((buy as Record<string, unknown>).discountRate as number)
-        : 0.04;
-
-    const stripV1Fields = (params: Record<string, unknown>) => {
-      const { holdingPeriodYears: _h, discountRate: _d, ...rest } = params;
-      return rest;
-    };
-
-    const migratedScenario = {
-      ...scenario,
-      buy: buy ? stripV1Fields(buy) : buy,
-      rent: scenario.rent
-        ? stripV1Fields(scenario.rent as Record<string, unknown>)
-        : scenario.rent,
-      horizonYears,
-      discountRate,
-      horizon: undefined,
-    };
-    // Remove the undefined horizon key
-    delete (migratedScenario as Record<string, unknown>).horizon;
-
-    const migrated = { ...p, schemaVersion: SAVED_PRESET_SCHEMA_VERSION, scenario: migratedScenario };
-    return isValidStoredPreset(migrated) ? (migrated as unknown as SavedPreset) : null;
+    const migrated = migrateV1toV2(p);
+    if (!migrated) return null;
+    p = migrated;
+  }
+  if (p.schemaVersion === 2) {
+    const migrated = migrateV2toV3(p);
+    if (!migrated) return null;
+    p = migrated;
   }
 
-  return null;
+  if (p.schemaVersion !== SAVED_PRESET_SCHEMA_VERSION) return null;
+  return isValidStoredPreset(p) ? (p as unknown as SavedPreset) : null;
+}
+
+// v1 → v2: extract horizonYears and discountRate from nested buy params and
+// strip holdingPeriodYears/discountRate/horizon from buy/rent.
+function migrateV1toV2(p: Record<string, unknown>): Record<string, unknown> | null {
+  const scenario = p.scenario as Record<string, unknown> | undefined;
+  if (typeof scenario !== 'object' || scenario === null) return null;
+
+  const buy = scenario.buy as Record<string, unknown> | undefined;
+  const horizonObj = scenario.horizon as { years?: number } | undefined;
+  const horizonYears =
+    typeof horizonObj?.years === 'number'
+      ? horizonObj.years
+      : typeof buy?.holdingPeriodYears === 'number'
+        ? (buy.holdingPeriodYears as number)
+        : 30;
+  const discountRate =
+    typeof buy?.discountRate === 'number' ? (buy.discountRate as number) : 0.04;
+
+  const stripV1Fields = (params: Record<string, unknown>) => {
+    const { holdingPeriodYears: _h, discountRate: _d, ...rest } = params;
+    return rest;
+  };
+
+  const migratedScenario: Record<string, unknown> = {
+    ...scenario,
+    buy: buy ? stripV1Fields(buy) : buy,
+    rent: scenario.rent
+      ? stripV1Fields(scenario.rent as Record<string, unknown>)
+      : scenario.rent,
+    horizonYears,
+    discountRate,
+  };
+  delete migratedScenario.horizon;
+
+  return { ...p, schemaVersion: 2, scenario: migratedScenario };
+}
+
+// v2 → v3: replace additionalYearlyInvestment with minimumYearlyInvestment and
+// drop the additionalInvestmentStartYear/EndYear window on both buy and rent.
+function migrateV2toV3(p: Record<string, unknown>): Record<string, unknown> | null {
+  const scenario = p.scenario as Record<string, unknown> | undefined;
+  if (typeof scenario !== 'object' || scenario === null) return null;
+
+  const renameInvestmentFields = (params: unknown): unknown => {
+    if (typeof params !== 'object' || params === null) return params;
+    const {
+      additionalYearlyInvestment,
+      additionalInvestmentStartYear: _start,
+      additionalInvestmentEndYear: _end,
+      ...rest
+    } = params as Record<string, unknown>;
+    return { ...rest, minimumYearlyInvestment: additionalYearlyInvestment ?? 0 };
+  };
+
+  return {
+    ...p,
+    schemaVersion: 3,
+    scenario: {
+      ...scenario,
+      buy: renameInvestmentFields(scenario.buy),
+      rent: renameInvestmentFields(scenario.rent),
+    },
+  };
 }
 
 // Top-level shape check only. We deliberately don't deep-validate the scenario

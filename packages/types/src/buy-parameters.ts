@@ -68,13 +68,12 @@ export type BuyParameters = {
 
   // G — Buy-side investment leg
   // Expected nominal EUR return on the buy-side equity-index account, pre-tax.
-  // Funded by yearly surpluses when buy is cheaper than rent and by the
-  // buyer's own additional contributions.
+  // Funded each year by max(buy-vs-rent surplus, minimumYearlyInvestment).
   investmentReturnRate: number;
-  // Additional yearly contribution to the buy-side equity account only.
-  // Contributed inside [additionalInvestmentStartYear, additionalInvestmentEndYear]
-  // (both clamped into the horizon by the calculator).
-  additionalYearlyInvestment: number;
-  additionalInvestmentStartYear: number;
-  additionalInvestmentEndYear: number;
+  // Floor on the buy-side equity contribution each year: the buyer invests
+  // max(buy-vs-rent surplus, minimumYearlyInvestment). It keeps the buyer
+  // investing during the years buying is the more expensive option (when the
+  // surplus is zero) instead of pausing entirely. Default 0 reproduces the pure
+  // invest-the-differential comparison.
+  minimumYearlyInvestment: number;
 };

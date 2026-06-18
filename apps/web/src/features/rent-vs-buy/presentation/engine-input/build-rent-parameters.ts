@@ -13,7 +13,6 @@ export function buildRentParameters(inputs: ScenarioInputs, ref: ReferenceData):
   const propertyType = rentalPropertyTypeFor(inputs.rpt);
   const area = inputs.rua ?? STATIC_DEFAULTS.usableArea;
   const municipalityId = inputs.rm ?? STATIC_DEFAULTS.defaultMunicipalityId;
-  const horizon = inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears;
 
   const rentFromRef = medianRentPerM2Default(ref, municipalityId, propertyType) * area;
 
@@ -45,9 +44,7 @@ export function buildRentParameters(inputs: ScenarioInputs, ref: ReferenceData):
         ? pctToFrac(inputs.rirr)
         : ref.equityIndex.equityIndexNominalReturnAnnualPercent,
     investDownPayment: inputs.ridp ?? true,
-    additionalYearlyInvestment: inputs.ray ?? STATIC_DEFAULTS.additionalYearlyInvestment,
-    additionalInvestmentStartYear: inputs.rsy ?? STATIC_DEFAULTS.additionalInvestmentStartYear,
-    additionalInvestmentEndYear: inputs.rey ?? horizon,
+    minimumYearlyInvestment: inputs.ray ?? STATIC_DEFAULTS.minimumYearlyInvestment,
 
     rentIndexation: pctToFrac(inputs.ri ?? rentIndexationDefault(ref)),
     inflationCpi: pctToFrac(inputs.cpi ?? ref.cpiInflation.inflationCpi),

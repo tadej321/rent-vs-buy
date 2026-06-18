@@ -277,15 +277,9 @@
             "label": "Pričakovan letni donos",
             "hint": "Nominalno, pred davki."
           },
-          "yearlyContribution": {
-            "label": "Dodatni letni prispevek",
-            "hint": "Izven razlike med nakupom in najemom."
-          },
-          "startYear": {
-            "label": "Začetno leto"
-          },
-          "endYear": {
-            "label": "Končno leto"
+          "minimumInvestment": {
+            "label": "Najmanjši letni vložek",
+            "hint": "Vsaka stran vsako leto vloži vsaj toliko — tudi v letih, ko je njena izbira dražja. Privzeto 0 ohrani strogo primerjavo."
           },
           "investDownPayment": {
             "label": "Investiraj lastni vložek",

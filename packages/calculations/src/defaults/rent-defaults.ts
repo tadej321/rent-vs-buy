@@ -1,5 +1,4 @@
 import type { RentParameters } from '@rent-vs-buy/types';
-import { DEFAULT_HORIZON_YEARS } from './shared-defaults';
 
 // Full-snapshot defaults. All rate fields are fractions (0.2 = 20%).
 // Fields tagged [snapshot] are seeded from live reference data as of 2026-06-12.
@@ -26,9 +25,7 @@ export const DEFAULT_RENT_PARAMETERS: RentParameters = {
 
   investmentReturnRate: 0.075, // [snapshot] equity-index reference
   investDownPayment: true,
-  additionalYearlyInvestment: 0,
-  additionalInvestmentStartYear: 1,
-  additionalInvestmentEndYear: DEFAULT_HORIZON_YEARS,
+  minimumYearlyInvestment: 0,
 
   rentIndexation: 0.025, // [snapshot] CPI (rent growth anchors to CPI)
   inflationCpi: 0.025,   // [snapshot] CPI reference

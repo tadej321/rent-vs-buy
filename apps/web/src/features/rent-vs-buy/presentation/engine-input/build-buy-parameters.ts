@@ -19,7 +19,6 @@ export function buildBuyParameters(inputs: ScenarioInputs, ref: ReferenceData): 
   const propertyType = inputs.bpt ?? 'apartment_resale';
   const dwellingClass = dwellingClassFor(propertyType);
   const municipalityId = inputs.bm ?? STATIC_DEFAULTS.defaultMunicipalityId;
-  const horizon = inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears;
   const area = inputs.bua ?? STATIC_DEFAULTS.usableArea;
 
   const mortgageRateType = inputs.mrt ?? 'fixed';
@@ -84,8 +83,6 @@ export function buildBuyParameters(inputs: ScenarioInputs, ref: ReferenceData): 
       inputs.birr !== undefined
         ? pctToFrac(inputs.birr)
         : ref.equityIndex.equityIndexNominalReturnAnnualPercent,
-    additionalYearlyInvestment: inputs.bay ?? STATIC_DEFAULTS.additionalYearlyInvestment,
-    additionalInvestmentStartYear: inputs.bsy ?? STATIC_DEFAULTS.additionalInvestmentStartYear,
-    additionalInvestmentEndYear: inputs.bey ?? horizon,
+    minimumYearlyInvestment: inputs.bay ?? STATIC_DEFAULTS.minimumYearlyInvestment,
   };
 }

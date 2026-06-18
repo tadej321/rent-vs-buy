@@ -80,16 +80,12 @@ export const scenarioInputsSchema = z.object({
 
   // investment — buy side
   birr: num.optional(),
-  bay: num.optional(),
-  bsy: num.optional(),
-  bey: num.optional(),
+  bay: num.optional(), // minimum yearly investment, buy side
 
   // investment — rent side
   rirr: num.optional(),
   ridp: bool.optional(),
-  ray: num.optional(),
-  rsy: num.optional(),
-  rey: num.optional(),
+  ray: num.optional(), // minimum yearly investment, rent side
 });
 
 export type ScenarioInputs = z.infer<typeof scenarioInputsSchema>;

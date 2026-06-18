@@ -126,4 +126,43 @@ describe('LocalStoragePresetRepository', () => {
 
     expect(repo.list().map((p) => p.id)).toEqual(['good']);
   });
+
+  it('migrates a v2 preset to v3: renames the investment field and drops the window', () => {
+    const v2 = {
+      id: 'v2',
+      name: 'Legacy',
+      createdAt: '2026-05-14T10:00:00.000Z',
+      updatedAt: '2026-05-14T10:00:00.000Z',
+      schemaVersion: 2,
+      scenario: {
+        buy: {
+          investmentReturnRate: 0.07,
+          additionalYearlyInvestment: 2_000,
+          additionalInvestmentStartYear: 1,
+          additionalInvestmentEndYear: 30,
+        },
+        rent: {
+          additionalYearlyInvestment: 500,
+          additionalInvestmentStartYear: 1,
+          additionalInvestmentEndYear: 30,
+        },
+        horizonYears: 25,
+        discountRate: 0.04,
+        investmentEnabled: false,
+      },
+    };
+    storage.setItem(PRESETS_STORAGE_KEY, JSON.stringify([v2]));
+
+    const [loaded] = repo.list();
+    expect(loaded?.schemaVersion).toBe(SAVED_PRESET_SCHEMA_VERSION);
+
+    const buy = loaded!.scenario.buy as Record<string, unknown>;
+    const rent = loaded!.scenario.rent as Record<string, unknown>;
+    expect(buy.minimumYearlyInvestment).toBe(2_000);
+    expect(rent.minimumYearlyInvestment).toBe(500);
+    expect(buy).not.toHaveProperty('additionalYearlyInvestment');
+    expect(buy).not.toHaveProperty('additionalInvestmentStartYear');
+    expect(buy).not.toHaveProperty('additionalInvestmentEndYear');
+    expect(rent).not.toHaveProperty('additionalInvestmentEndYear');
+  });
 });

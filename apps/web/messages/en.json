@@ -277,15 +277,9 @@
             "label": "Expected annual return",
             "hint": "Nominal, pre-tax."
           },
-          "yearlyContribution": {
-            "label": "Extra yearly contribution",
-            "hint": "On top of the buy–rent differential."
-          },
-          "startYear": {
-            "label": "Start year"
-          },
-          "endYear": {
-            "label": "End year"
+          "minimumInvestment": {
+            "label": "Minimum yearly investment",
+            "hint": "Each side invests at least this much per year — including the years its option is the more expensive one. Default 0 keeps a strict apples-to-apples comparison."
           },
           "investDownPayment": {
             "label": "Invest the down payment",

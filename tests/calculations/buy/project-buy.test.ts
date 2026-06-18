@@ -46,9 +46,7 @@ const baseParams = (overrides: Partial<BuyParameters> = {}): BuyParameters => ({
   inflationCpi: 0,
   nuszPointValueGrowthRate: 0,
   isPrimaryResidence: true,
-  additionalYearlyInvestment: 0,
-  additionalInvestmentStartYear: 1,
-  additionalInvestmentEndYear: 5,
+  minimumYearlyInvestment: 0,
   ...overrides,
 });
 

@@ -87,17 +87,11 @@ export function runComparison(input: {
   const rentInvAccount = new InvestmentAccount(initialRentBasis, rent.investmentReturnRate);
   const buyInvAccount = new InvestmentAccount(0, buy.investmentReturnRate);
 
-  const rentAddStart = Math.max(1, rent.additionalInvestmentStartYear);
-  const rentAddEnd = Math.min(years, rent.additionalInvestmentEndYear);
-  const rentAdditional = Math.max(0, rent.additionalYearlyInvestment);
-  const isRentAdditionalYear = (y: number) =>
-    y >= rentAddStart && y <= rentAddEnd && rentAdditional > 0;
-
-  const buyAddStart = Math.max(1, buy.additionalInvestmentStartYear);
-  const buyAddEnd = Math.min(years, buy.additionalInvestmentEndYear);
-  const buyAdditional = Math.max(0, buy.additionalYearlyInvestment);
-  const isBuyAdditionalYear = (y: number) =>
-    y >= buyAddStart && y <= buyAddEnd && buyAdditional > 0;
+  // Per-year floor on each side's equity contribution. The cheaper side invests
+  // its cost surplus; the more expensive side (surplus 0) invests this minimum
+  // instead of pausing. max() means the floor never reduces a larger surplus.
+  const rentMinInvestment = Math.max(0, rent.minimumYearlyInvestment);
+  const buyMinInvestment = Math.max(0, buy.minimumYearlyInvestment);
 
   const series: YearlyCashflow[] = [];
   const wealthSeries: YearlyWealth[] = [];
@@ -126,23 +120,12 @@ export function runComparison(input: {
     const rentCashflow = rentYear.total;
 
     const surplus = buyCashflow - rentCashflow;
-    let buyContribution = 0;
-    let rentContribution = 0;
-    if (surplus > 0) {
-      rentContribution = surplus;
-      rentInvAccount.contribute(year, surplus);
-    } else if (surplus < 0) {
-      buyContribution = -surplus;
-      buyInvAccount.contribute(year, -surplus);
-    }
-    if (isBuyAdditionalYear(year)) {
-      buyContribution += buyAdditional;
-      buyInvAccount.contribute(year, buyAdditional);
-    }
-    if (isRentAdditionalYear(year)) {
-      rentContribution += rentAdditional;
-      rentInvAccount.contribute(year, rentAdditional);
-    }
+    const rentDifferential = surplus > 0 ? surplus : 0;
+    const buyDifferential = surplus < 0 ? -surplus : 0;
+    const rentContribution = Math.max(rentDifferential, rentMinInvestment);
+    const buyContribution = Math.max(buyDifferential, buyMinInvestment);
+    if (rentContribution > 0) rentInvAccount.contribute(year, rentContribution);
+    if (buyContribution > 0) buyInvAccount.contribute(year, buyContribution);
 
     series.push({
       year,

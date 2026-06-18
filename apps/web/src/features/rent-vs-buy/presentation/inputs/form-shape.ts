@@ -66,15 +66,11 @@ export interface InputsFormValues {
   rentIndexation: number | null;
 
   buyInvestmentReturnRate: number | null;
-  buyAdditionalYearlyInvestment: number | null;
-  buyAdditionalInvestmentStartYear: number | null;
-  buyAdditionalInvestmentEndYear: number | null;
+  buyMinimumYearlyInvestment: number | null;
 
   rentInvestmentReturnRate: number | null;
   rentInvestDownPayment: boolean | null;
-  rentAdditionalYearlyInvestment: number | null;
-  rentAdditionalInvestmentStartYear: number | null;
-  rentAdditionalInvestmentEndYear: number | null;
+  rentMinimumYearlyInvestment: number | null;
 }
 
 export function buildFormDefaults(): InputsFormValues {
@@ -140,15 +136,11 @@ export function buildFormDefaults(): InputsFormValues {
     rentIndexation: null,
 
     buyInvestmentReturnRate: null,
-    buyAdditionalYearlyInvestment: null,
-    buyAdditionalInvestmentStartYear: null,
-    buyAdditionalInvestmentEndYear: null,
+    buyMinimumYearlyInvestment: null,
 
     rentInvestmentReturnRate: null,
     rentInvestDownPayment: true,
-    rentAdditionalYearlyInvestment: null,
-    rentAdditionalInvestmentStartYear: null,
-    rentAdditionalInvestmentEndYear: null,
+    rentMinimumYearlyInvestment: null,
   };
 }
 
@@ -222,15 +214,11 @@ export function formToInputs(values: InputsFormValues): ScenarioInputs {
     ri: values.rentIndexation ?? undefined,
 
     birr: values.buyInvestmentReturnRate ?? undefined,
-    bay: values.buyAdditionalYearlyInvestment ?? undefined,
-    bsy: values.buyAdditionalInvestmentStartYear ?? undefined,
-    bey: values.buyAdditionalInvestmentEndYear ?? undefined,
+    bay: values.buyMinimumYearlyInvestment ?? undefined,
 
     rirr: values.rentInvestmentReturnRate ?? undefined,
     ridp: values.rentInvestDownPayment ?? undefined,
-    ray: values.rentAdditionalYearlyInvestment ?? undefined,
-    rsy: values.rentAdditionalInvestmentStartYear ?? undefined,
-    rey: values.rentAdditionalInvestmentEndYear ?? undefined,
+    ray: values.rentMinimumYearlyInvestment ?? undefined,
   };
   return out;
 }

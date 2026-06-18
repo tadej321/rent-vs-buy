@@ -38,8 +38,7 @@ export const STATIC_DEFAULTS = {
   saleNotaryAndRegistryFee: DEFAULT_BUY_PARAMETERS.saleNotaryAndRegistryFee,
   nuszPointValueGrowthRate: fracToPct(DEFAULT_BUY_PARAMETERS.nuszPointValueGrowthRate),
   discountRate: fracToPct(DEFAULT_DISCOUNT_RATE),
-  additionalYearlyInvestment: DEFAULT_BUY_PARAMETERS.additionalYearlyInvestment,
-  additionalInvestmentStartYear: DEFAULT_BUY_PARAMETERS.additionalInvestmentStartYear,
+  minimumYearlyInvestment: DEFAULT_BUY_PARAMETERS.minimumYearlyInvestment,
 
   // rent side
   securityDepositMonths: DEFAULT_RENT_PARAMETERS.securityDepositMonths,
