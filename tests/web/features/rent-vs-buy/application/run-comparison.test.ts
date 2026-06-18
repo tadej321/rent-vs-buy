@@ -96,6 +96,10 @@ describe('runComparison', () => {
       expect(result.breakEvenYear).toBeGreaterThanOrEqual(1);
       expect(result.breakEvenYear).toBeLessThanOrEqual(30);
     }
+    if (result.wealthCrossoverYear !== null) {
+      expect(result.wealthCrossoverYear).toBeGreaterThanOrEqual(1);
+      expect(result.wealthCrossoverYear).toBeLessThanOrEqual(30);
+    }
     expect(result.wealthSeries).toHaveLength(30);
   });
 

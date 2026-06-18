@@ -4,44 +4,50 @@ import { useTranslations } from 'next-intl';
 import type { ComparisonResult } from '@rent-vs-buy/types';
 import { cn } from '@/shared/lib/cn';
 import { useEur0 } from '../use-formatters';
+import type { ResultsFrame } from './results-frame';
 
 interface TotalsCardsProps {
   result: ComparisonResult;
   horizonYears: number;
+  frame: ResultsFrame;
 }
 
-export function TotalsCards({ result, horizonYears }: TotalsCardsProps) {
+export function TotalsCards({ result, horizonYears, frame }: TotalsCardsProps) {
   const t = useTranslations('compare.results.totals');
-  // Expenses first: the headline figure is total cash spent over the horizon;
-  // the side that spent less wins. Net worth is a second-tier line below.
+  const isWealth = frame === 'wealth';
   const buySpent = result.buyTerminalWealth.cumulativeCashflowPaid;
   const rentSpent = result.rentTerminalWealth.cumulativeCashflowPaid;
-  const buyWins = buySpent <= rentSpent;
-  const delta = Math.abs(buySpent - rentSpent);
+  const buyNet = result.buyTerminalWealth.total;
+  const rentNet = result.rentTerminalWealth.total;
+  const buyWins = isWealth ? buyNet >= rentNet : buySpent <= rentSpent;
+  const delta = isWealth ? Math.abs(buyNet - rentNet) : Math.abs(buySpent - rentSpent);
+  const spendingLabel = t('cashflowOverN', { years: horizonYears });
+  const netWorthLabel = t('netWorthAtN', { years: horizonYears });
+  const deltaLabel = isWealth ? t('deltaWealth') : t('deltaVsOther');
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <SideCard
         tone="buy"
         title={t('buy.title')}
-        spendingLabel={t('cashflowOverN', { years: horizonYears })}
-        spending={buySpent}
-        netWorthLabel={t('netWorthAtN', { years: horizonYears })}
-        netWorth={result.buyTerminalWealth.total}
+        primaryLabel={isWealth ? netWorthLabel : spendingLabel}
+        primaryValue={isWealth ? buyNet : buySpent}
+        secondaryLabel={isWealth ? spendingLabel : netWorthLabel}
+        secondaryValue={isWealth ? buySpent : buyNet}
         emphasized={buyWins}
         delta={buyWins ? delta : null}
-        deltaLabel={t('deltaVsOther')}
+        deltaLabel={deltaLabel}
       />
       <SideCard
         tone="rent"
         title={t('rent.title')}
-        spendingLabel={t('cashflowOverN', { years: horizonYears })}
-        spending={rentSpent}
-        netWorthLabel={t('netWorthAtN', { years: horizonYears })}
-        netWorth={result.rentTerminalWealth.total}
+        primaryLabel={isWealth ? netWorthLabel : spendingLabel}
+        primaryValue={isWealth ? rentNet : rentSpent}
+        secondaryLabel={isWealth ? spendingLabel : netWorthLabel}
+        secondaryValue={isWealth ? rentSpent : rentNet}
         emphasized={!buyWins}
         delta={!buyWins ? delta : null}
-        deltaLabel={t('deltaVsOther')}
+        deltaLabel={deltaLabel}
       />
     </div>
   );
@@ -52,10 +58,10 @@ type Tone = 'buy' | 'rent';
 interface SideCardProps {
   tone: Tone;
   title: string;
-  spendingLabel: string;
-  spending: number;
-  netWorthLabel: string;
-  netWorth: number;
+  primaryLabel: string;
+  primaryValue: number;
+  secondaryLabel: string;
+  secondaryValue: number;
   emphasized: boolean;
   delta: number | null;
   deltaLabel: string;
@@ -76,7 +82,17 @@ const HEADING_BY_TONE: Record<Tone, string> = {
   rent: 'text-rent',
 };
 
-function SideCard({ tone, title, spendingLabel, spending, netWorthLabel, netWorth, emphasized, delta, deltaLabel }: SideCardProps) {
+function SideCard({
+  tone,
+  title,
+  primaryLabel,
+  primaryValue,
+  secondaryLabel,
+  secondaryValue,
+  emphasized,
+  delta,
+  deltaLabel,
+}: SideCardProps) {
   const eur0 = useEur0();
   return (
     <div
@@ -97,8 +113,8 @@ function SideCard({ tone, title, spendingLabel, spending, netWorthLabel, netWort
         ) : null}
       </div>
       <div className="mt-4 space-y-3">
-        <Metric label={spendingLabel} value={spending} bigger />
-        <Metric label={netWorthLabel} value={netWorth} muted />
+        <Metric label={primaryLabel} value={primaryValue} bigger />
+        <Metric label={secondaryLabel} value={secondaryValue} muted />
       </div>
     </div>
   );

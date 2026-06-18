@@ -197,6 +197,7 @@ export function runComparison(input: {
   }
 
   const breakEvenYear = findBreakEven(series);
+  const wealthCrossoverYear = findWealthCrossover(wealthSeries);
 
   const buyTerminalWealth = buildBuyTerminal(buyRes.terminal, buyInvAccount, years, buyRes.purchase.total + series.reduce((s, e) => s + e.buyCashflow, 0));
   const rentTerminalWealth = buildRentTerminal(rentRes.terminal, rentInvAccount, years, rentRes.moveIn.total + series.reduce((s, e) => s + e.rentCashflow, 0));
@@ -214,6 +215,7 @@ export function runComparison(input: {
     npvBuy,
     npvRent,
     breakEvenYear,
+    wealthCrossoverYear,
     series,
     wealthSeries,
     investmentSeries,
@@ -240,6 +242,13 @@ export function runComparison(input: {
 function findBreakEven(series: ReadonlyArray<YearlyCashflow>): number | null {
   for (const s of series) {
     if (s.buyCashflow < s.rentCashflow) return s.year;
+  }
+  return null;
+}
+
+function findWealthCrossover(series: ReadonlyArray<YearlyWealth>): number | null {
+  for (const s of series) {
+    if (s.buyWealth >= s.rentWealth) return s.year;
   }
   return null;
 }

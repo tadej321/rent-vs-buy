@@ -63,6 +63,25 @@ describe('parsePurchaseDelistavb', () => {
     expect(row.areaM2).toBeUndefined();
     expect(row.contractPriceEur).toBeUndefined();
   });
+
+  it('uses usable area (UPORABNA_POVRSINA) over gross building-part area', () => {
+    const csv = [
+      'ID_POSLA,OBCINA,VRSTA_DELA_STAVBE,POVRSINA_DELA_STAVBE,UPORABNA_POVRSINA,POGODBENA_CENA_DELA_STAVBE',
+      '12345,LJUBLJANA,2,61,54,180000',
+    ].join('\n');
+    expect(parsePurchaseDelistavb(csv)[0].areaM2).toBe(54);
+  });
+
+  it('falls back to gross area when usable area is blank or non-positive', () => {
+    const csv = [
+      'ID_POSLA,OBCINA,VRSTA_DELA_STAVBE,POVRSINA_DELA_STAVBE,UPORABNA_POVRSINA,POGODBENA_CENA_DELA_STAVBE',
+      '1,LJUBLJANA,2,61,,180000',
+      '2,LJUBLJANA,2,61,0,180000',
+    ].join('\n');
+    const rows = parsePurchaseDelistavb(csv);
+    expect(rows[0].areaM2).toBe(61);
+    expect(rows[1].areaM2).toBe(61);
+  });
 });
 
 describe('parseLeasePosli', () => {
@@ -94,6 +113,22 @@ describe('parseLeaseDelistavb', () => {
       areaM2: 50,
       monthlyRentEur: 650,
     });
+  });
+
+  it('uses usable rented-premises area over gross rented-premises area', () => {
+    const csv = [
+      'ID_POSLA,OBCINA,VRSTA_ODDANIH_PROSTOROV,POVRSINA_ODDANIH_PROSTOROV,UPORABNA_POVRSINA_ODDANIH_PROSTOROV,POGODBENA_NAJEMNINA_POSAMEZNIH_ODDANIH_PROSTOROV',
+      '777,KOPER,2,55,52,650',
+    ].join('\n');
+    expect(parseLeaseDelistavb(csv)[0].areaM2).toBe(52);
+  });
+
+  it('falls back to gross rented-premises area when usable is blank', () => {
+    const csv = [
+      'ID_POSLA,OBCINA,VRSTA_ODDANIH_PROSTOROV,POVRSINA_ODDANIH_PROSTOROV,UPORABNA_POVRSINA_ODDANIH_PROSTOROV,POGODBENA_NAJEMNINA_POSAMEZNIH_ODDANIH_PROSTOROV',
+      '777,KOPER,2,55,,650',
+    ].join('\n');
+    expect(parseLeaseDelistavb(csv)[0].areaM2).toBe(55);
   });
 });
 

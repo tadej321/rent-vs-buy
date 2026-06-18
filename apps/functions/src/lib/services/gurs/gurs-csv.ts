@@ -36,7 +36,7 @@ export type GursPurchaseDelistavb = {
   obcinaName: string | undefined; // OBCINA (uppercase Slovenian občina name)
   propertyKindCode: string | undefined; // VRSTA_DELA_STAVBE
   yearBuilt: number | undefined; // LETO_IZGRADNJE_DELA_STAVBE
-  areaM2: number | undefined; // POVRSINA_DELA_STAVBE
+  areaM2: number | undefined; // UPORABNA_POVRSINA, falling back to POVRSINA_DELA_STAVBE
   contractPriceEur: number | undefined; // POGODBENA_CENA_DELA_STAVBE
 };
 
@@ -53,7 +53,7 @@ export type GursLeaseDelistavb = {
   idPosla: string;
   obcinaName: string | undefined;
   spaceKindCode: string | undefined; // VRSTA_ODDANIH_PROSTOROV
-  areaM2: number | undefined; // POVRSINA_ODDANIH_PROSTOROV
+  areaM2: number | undefined; // UPORABNA_POVRSINA_ODDANIH_PROSTOROV, falling back to POVRSINA_ODDANIH_PROSTOROV
   monthlyRentEur: number | undefined; // POGODBENA_NAJEMNINA_POSAMEZNIH_ODDANIH_PROSTOROV
 };
 
@@ -99,7 +99,7 @@ export function parsePurchaseDelistavb(csv: string): GursPurchaseDelistavb[] {
     obcinaName: optionalString(r.OBCINA)?.trim(),
     propertyKindCode: optionalString(r.VRSTA_DELA_STAVBE),
     yearBuilt: parseIntOptional(r.LETO_IZGRADNJE_DELA_STAVBE),
-    areaM2: parseFloatOptional(r.POVRSINA_DELA_STAVBE),
+    areaM2: preferUsableArea(r.UPORABNA_POVRSINA, r.POVRSINA_DELA_STAVBE),
     contractPriceEur: parseFloatOptional(r.POGODBENA_CENA_DELA_STAVBE),
   }));
 }
@@ -120,7 +120,7 @@ export function parseLeaseDelistavb(csv: string): GursLeaseDelistavb[] {
     idPosla: requireString(r.ID_POSLA, 'NP_DELISTAVB.ID_POSLA'),
     obcinaName: optionalString(r.OBCINA)?.trim(),
     spaceKindCode: optionalString(r.VRSTA_ODDANIH_PROSTOROV),
-    areaM2: parseFloatOptional(r.POVRSINA_ODDANIH_PROSTOROV),
+    areaM2: preferUsableArea(r.UPORABNA_POVRSINA_ODDANIH_PROSTOROV, r.POVRSINA_ODDANIH_PROSTOROV),
     monthlyRentEur: parseFloatOptional(r.POGODBENA_NAJEMNINA_POSAMEZNIH_ODDANIH_PROSTOROV),
   }));
 }
@@ -248,4 +248,26 @@ function parseFloatOptional(value: string | undefined): number | undefined {
   if (!value) return undefined;
   const n = Number(value);
   return Number.isFinite(n) ? n : undefined;
+}
+
+// The €/m² medians built from these rows are multiplied back by the user's
+// "usable area" (uporabna površina) input in the web app, so the denominator
+// must be usable area too. GURS publishes its headline €/m² on usable area as
+// well; dividing by gross building-part area instead understated the rate by
+// ~12% (Ljubljana apartments: 4,371 → 4,956 €/m²) AND mixed units. We prefer
+// the usable-area column and fall back to gross only when usable is blank
+// (sale rows: ~0.4% missing; lease "oddani prostori" usable: ~26% missing),
+// keeping coverage at 100% so thin municipalities don't lose their median.
+function preferUsableArea(
+  usable: string | undefined,
+  gross: string | undefined,
+): number | undefined {
+  return firstPositive(parseFloatOptional(usable), parseFloatOptional(gross));
+}
+
+function firstPositive(...values: Array<number | undefined>): number | undefined {
+  for (const v of values) {
+    if (v !== undefined && v > 0) return v;
+  }
+  return undefined;
 }

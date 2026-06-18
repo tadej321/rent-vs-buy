@@ -330,12 +330,23 @@
       "house_new": "Hiša (novogradnja)"
     },
     "results": {
+      "mode": {
+        "label": "Pogled rezultatov",
+        "costs": "Stroški",
+        "wealth": "Premoženje",
+        "costsHint": "Koliko boste plačali",
+        "wealthHint": "Koliko boste ustvarili"
+      },
       "verdict": {
         "eyebrow": "Vaš {years}-letni izračun",
         "buyBetter": "Nakup je za <amount></amount> ugodnejši v {years} letih.",
         "rentBetter": "Najem je za <amount></amount> ugodnejši v {years} letih.",
+        "buyWealthier": "Z nakupom boste za <amount></amount> premožnejši po {years} letih.",
+        "rentWealthier": "Z najemom boste za <amount></amount> premožnejši po {years} letih.",
         "breakEven": "Prelom v {year}. letu",
         "noBreakEven": "Prelomne točke ni v izbranem obdobju",
+        "wealthCrossover": "Premožnejši od {year}. leta",
+        "noWealthCrossover": "Brez prevoja premoženja v obdobju",
         "npvHint": "NPV nakup: {buy}  ·  NPV najem: {rent}"
       },
       "totals": {
@@ -347,7 +358,8 @@
         },
         "netWorthAtN": "Premoženje po {years} letih",
         "cashflowOverN": "Skupni odlivi v {years} letih",
-        "deltaVsOther": "v primerjavi z drugo možnostjo"
+        "deltaVsOther": "v primerjavi z drugo možnostjo",
+        "deltaWealth": "več premoženja"
       },
       "chart": {
         "expenses": {
@@ -357,22 +369,33 @@
           "rent": "Najem",
           "crossover": "Nakup cenejši od leta {year}",
           "tooltipYear": "Leto {year}"
+        },
+        "wealth": {
+          "title": "Premoženje skozi čas",
+          "subtitle": "Premoženje, ki ga ustvarite",
+          "buy": "Nakup",
+          "rent": "Najem",
+          "crossover": "Nakup premožnejši od {year}. leta",
+          "tooltipYear": "Leto {year}"
         }
       },
       "tabs": {
         "expenses": "Stroški",
+        "wealth": "Premoženje",
         "yearly": "Po letih"
       },
       "table": {
         "year": "Leto",
         "breakEven": "Prelom",
-        "buyExpense": "Nakup – strošek",
-        "rentExpense": "Najem – strošek",
-        "buyInvest": "Nakup – naložba",
-        "rentInvest": "Najem – naložba",
+        "wealthier": "Premožnejši",
+        "expense": "Strošek",
+        "buyLabel": "Nakup",
+        "rentLabel": "Najem",
         "difference": "Letna razlika",
+        "wealthGap": "Razlika premoženja",
         "expenses": "Stroški",
         "investment": "Naložba",
+        "portfolio": "Portfelj",
         "contribution": "Naloženo letos",
         "subtotal": "Letos",
         "through": "Do {year}. leta",
@@ -418,6 +441,12 @@
           "recurring": "Obratovalni stroški + komunala",
           "churn": "Selitve",
           "total": "Skupaj v {years} letih"
+        },
+        "wealthBuy": {
+          "title": "Premoženje iz nakupa po {years} letih"
+        },
+        "wealthRent": {
+          "title": "Premoženje iz najema po {years} letih"
         },
         "terminal": {
           "title": "Premoženje po {years} letih",

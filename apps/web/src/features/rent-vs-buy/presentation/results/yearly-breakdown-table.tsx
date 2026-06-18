@@ -11,14 +11,18 @@ import { AnimatedCollapse } from '@/shared/ui/animated-collapse';
 import { Badge } from '@/shared/ui/badge';
 import { cn } from '@/shared/lib/cn';
 import { useEurHelpers } from '../use-formatters';
+import type { ResultsFrame } from './results-frame';
 
 interface YearlyBreakdownTableProps {
   result: ExtendedComparisonResult;
+  frame: ResultsFrame;
 }
 
-export function YearlyBreakdownTable({ result }: YearlyBreakdownTableProps) {
+export function YearlyBreakdownTable({ result, frame }: YearlyBreakdownTableProps) {
   const t = useTranslations('compare.results.table');
   const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set());
+  const isWealth = frame === 'wealth';
+  const highlightYear = isWealth ? result.wealthCrossoverYear : result.breakEvenYear;
 
   const toggle = (year: number) =>
     setOpen((prev) => {
@@ -35,11 +39,25 @@ export function YearlyBreakdownTable({ result }: YearlyBreakdownTableProps) {
           <thead className="bg-secondary/40">
             <tr className="text-xs uppercase tracking-wider text-muted-foreground">
               <th className="px-3 py-3 text-left font-medium">{t('year')}</th>
-              <th className="px-3 py-3 text-right font-medium text-buy">{t('buyExpense')}</th>
-              <th className="px-3 py-3 text-right font-medium text-rent">{t('rentExpense')}</th>
-              <th className="px-3 py-3 text-right font-medium text-buy">{t('buyInvest')}</th>
-              <th className="px-3 py-3 text-right font-medium text-rent">{t('rentInvest')}</th>
-              <th className="px-3 py-3 text-right font-medium">{t('difference')}</th>
+              <th className="px-3 py-3 text-right font-medium">
+                <div>{isWealth ? t('netWorth') : t('expense')}</div>
+                <div className="flex items-center justify-end gap-1 text-[0.65rem] font-normal normal-case tracking-normal">
+                  <span className="text-buy">{t('buyLabel')}</span>
+                  <span className="text-muted-foreground/50">·</span>
+                  <span className="text-rent">{t('rentLabel')}</span>
+                </div>
+              </th>
+              <th className="px-3 py-3 text-right font-medium">
+                <div>{isWealth ? t('portfolio') : t('investment')}</div>
+                <div className="flex items-center justify-end gap-1 text-[0.65rem] font-normal normal-case tracking-normal">
+                  <span className="text-buy">{t('buyLabel')}</span>
+                  <span className="text-muted-foreground/50">·</span>
+                  <span className="text-rent">{t('rentLabel')}</span>
+                </div>
+              </th>
+              <th className="px-3 py-3 text-right font-medium">
+                {isWealth ? t('wealthGap') : t('difference')}
+              </th>
               <th className="w-8 px-2 py-3" aria-hidden />
             </tr>
           </thead>
@@ -49,7 +67,8 @@ export function YearlyBreakdownTable({ result }: YearlyBreakdownTableProps) {
                 key={row.year}
                 row={row}
                 striped={idx % 2 === 1}
-                isBreakEven={row.year === result.breakEvenYear}
+                frame={frame}
+                isHighlight={row.year === highlightYear}
                 open={open.has(row.year)}
                 onToggle={() => toggle(row.year)}
               />
@@ -64,21 +83,28 @@ export function YearlyBreakdownTable({ result }: YearlyBreakdownTableProps) {
 function YearRow({
   row,
   striped,
-  isBreakEven,
+  frame,
+  isHighlight,
   open,
   onToggle,
 }: {
   row: YearlyDetail;
   striped: boolean;
-  isBreakEven: boolean;
+  frame: ResultsFrame;
+  isHighlight: boolean;
   open: boolean;
   onToggle: () => void;
 }) {
   const t = useTranslations('compare.results.table');
   const { fmt, fmtZero } = useEurHelpers();
-  // Annual cost gap: positive when buying costs less than renting this year.
-  // The break-even badge marks the first year this turns positive.
-  const delta = row.rent.expenseTotal - row.buy.expenseTotal;
+  const isWealth = frame === 'wealth';
+
+  const col2Buy = isWealth ? row.buy.wealth : row.buy.expenseTotal;
+  const col2Rent = isWealth ? row.rent.wealth : row.rent.expenseTotal;
+  const col3Buy = isWealth ? row.buy.portfolioValue : row.buy.investmentContribution;
+  const col3Rent = isWealth ? row.rent.portfolioValue : row.rent.investmentContribution;
+  // Costs delta: positive when buying costs less (rent − buy); wealth delta: positive when buying is wealthier (buy − rent).
+  const delta = isWealth ? row.buy.wealth - row.rent.wealth : row.rent.expenseTotal - row.buy.expenseTotal;
   const favorBuy = Math.round(delta) > 0;
   const favorRent = Math.round(delta) < 0;
 
@@ -101,20 +127,30 @@ function YearRow({
           open && 'bg-secondary/40',
         )}
       >
-        <td className={cn('px-3 py-2', isBreakEven ? 'font-semibold text-accent' : 'text-foreground')}>
+        <td className={cn('px-3 py-2', isHighlight ? 'font-semibold text-accent' : 'text-foreground')}>
           <span className="inline-flex items-center gap-2">
             {row.year}
-            {isBreakEven && (
+            {isHighlight && (
               <Badge variant="accent" className="px-2 py-0 font-sans text-[0.65rem]">
-                {t('breakEven')}
+                {isWealth ? t('wealthier') : t('breakEven')}
               </Badge>
             )}
           </span>
         </td>
-        <td className="px-3 py-2 text-right text-buy">{fmt(row.buy.expenseTotal)}</td>
-        <td className="px-3 py-2 text-right text-rent">{fmt(row.rent.expenseTotal)}</td>
-        <td className="px-3 py-2 text-right text-buy">{fmtZero(row.buy.investmentContribution)}</td>
-        <td className="px-3 py-2 text-right text-rent">{fmtZero(row.rent.investmentContribution)}</td>
+        <td className="px-3 py-2">
+          <div className="flex items-center justify-end gap-2 font-mono tabular-nums">
+            <span className="text-buy">{fmt(col2Buy)}</span>
+            <span className="select-none text-muted-foreground/30">·</span>
+            <span className="text-rent">{fmt(col2Rent)}</span>
+          </div>
+        </td>
+        <td className="px-3 py-2">
+          <div className="flex items-center justify-end gap-2 font-mono tabular-nums">
+            <span className="text-buy">{fmtZero(col3Buy)}</span>
+            <span className="select-none text-muted-foreground/30">·</span>
+            <span className="text-rent">{fmtZero(col3Rent)}</span>
+          </div>
+        </td>
         <td
           className={cn(
             'px-3 py-2 text-right font-semibold',
@@ -130,7 +166,7 @@ function YearRow({
         </td>
       </tr>
       <tr>
-        <td colSpan={7} className="p-0">
+        <td colSpan={5} className="p-0">
           <AnimatedCollapse open={open}>
             <YearDetailPanel row={row} />
           </AnimatedCollapse>

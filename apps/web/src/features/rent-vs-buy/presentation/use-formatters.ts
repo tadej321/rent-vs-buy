@@ -10,7 +10,15 @@ import { useLocale } from 'next-intl';
 export function useEur0(): Intl.NumberFormat {
   const locale = useLocale();
   return useMemo(
-    () => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }),
+    () =>
+      new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: 'EUR',
+        // Cap displayed decimals at 2; keep whole amounts clean (currency style
+        // defaults the minimum to 2, so set it to 0 explicitly to avoid "€240,000.00").
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      }),
     [locale],
   );
 }

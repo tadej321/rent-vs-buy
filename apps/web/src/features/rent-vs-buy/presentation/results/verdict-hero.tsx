@@ -5,26 +5,27 @@ import type { ComparisonResult } from '@rent-vs-buy/types';
 import { Badge } from '@/shared/ui/badge';
 import { InputsDrawerTrigger } from '../inputs/inputs-drawer-trigger';
 import { useEur0 } from '../use-formatters';
+import type { ResultsFrame } from './results-frame';
 
 interface VerdictHeroProps {
   result: ComparisonResult;
   horizonYears: number;
+  frame: ResultsFrame;
 }
 
-export function VerdictHero({ result, horizonYears }: VerdictHeroProps) {
+export function VerdictHero({ result, horizonYears, frame }: VerdictHeroProps) {
   const t = useTranslations('compare.results.verdict');
   const eur0 = useEur0();
-  // Expenses-first headline: the winner is the side that spends less cash over
-  // the horizon — the SAME metric the totals cards emphasise, so the verdict and
-  // the emphasised card can never contradict each other. The discounted NPV is
-  // kept as the secondary detail line below, not as the headline decision.
-  const buySpent = result.buyTerminalWealth.cumulativeCashflowPaid;
-  const rentSpent = result.rentTerminalWealth.cumulativeCashflowPaid;
-  const buyWins = buySpent <= rentSpent;
-  const magnitude = Math.abs(buySpent - rentSpent);
-  const verdictKey = buyWins ? 'buyBetter' : 'rentBetter';
+  const isWealth = frame === 'wealth';
+  const buyMetric = isWealth ? result.buyTerminalWealth.total : result.buyTerminalWealth.cumulativeCashflowPaid;
+  const rentMetric = isWealth ? result.rentTerminalWealth.total : result.rentTerminalWealth.cumulativeCashflowPaid;
+  const buyWins = isWealth ? buyMetric >= rentMetric : buyMetric <= rentMetric;
+  const magnitude = Math.abs(buyMetric - rentMetric);
+  const verdictKey = isWealth ? (buyWins ? 'buyWealthier' : 'rentWealthier') : (buyWins ? 'buyBetter' : 'rentBetter');
+
   return (
-    <section className="rounded-lg border border-border bg-card p-6 shadow-card">
+    <section className="relative overflow-hidden rounded-lg border border-border bg-card p-6 shadow-card">
+      {isWealth && <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-wealth" />}
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">{t('eyebrow', { years: horizonYears })}</p>
         <InputsDrawerTrigger />
@@ -38,10 +39,18 @@ export function VerdictHero({ result, horizonYears }: VerdictHeroProps) {
         })}
       </h2>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-        {result.breakEvenYear !== null ? (
-          <Badge variant="accent">{t('breakEven', { year: result.breakEvenYear })}</Badge>
+        {isWealth ? (
+          result.wealthCrossoverYear !== null ? (
+            <Badge variant="profit">{t('wealthCrossover', { year: result.wealthCrossoverYear })}</Badge>
+          ) : (
+            <Badge variant="outline">{t('noWealthCrossover')}</Badge>
+          )
         ) : (
-          <Badge variant="outline">{t('noBreakEven')}</Badge>
+          result.breakEvenYear !== null ? (
+            <Badge variant="accent">{t('breakEven', { year: result.breakEvenYear })}</Badge>
+          ) : (
+            <Badge variant="outline">{t('noBreakEven')}</Badge>
+          )
         )}
         <span className="text-muted-foreground">
           {t('npvHint', {

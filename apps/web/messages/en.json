@@ -330,12 +330,23 @@
       "house_new": "House (new build)"
     },
     "results": {
+      "mode": {
+        "label": "Results view",
+        "costs": "Costs",
+        "wealth": "Wealth",
+        "costsHint": "What you'll spend",
+        "wealthHint": "What you'll build"
+      },
       "verdict": {
         "eyebrow": "Your {years}-year outlook",
         "buyBetter": "Buying is <amount></amount> better over {years} years.",
         "rentBetter": "Renting is <amount></amount> better over {years} years.",
+        "buyWealthier": "Buying leaves you <amount></amount> wealthier at year {years}.",
+        "rentWealthier": "Renting leaves you <amount></amount> wealthier at year {years}.",
         "breakEven": "Break-even in year {year}",
         "noBreakEven": "No break-even within horizon",
+        "wealthCrossover": "Wealthier from year {year}",
+        "noWealthCrossover": "No wealth crossover within horizon",
         "npvHint": "Buy NPV: {buy}  ·  Rent NPV: {rent}"
       },
       "totals": {
@@ -347,7 +358,8 @@
         },
         "netWorthAtN": "Net worth at year {years}",
         "cashflowOverN": "Total spent over {years} years",
-        "deltaVsOther": "vs the other side"
+        "deltaVsOther": "vs the other side",
+        "deltaWealth": "more net worth"
       },
       "chart": {
         "expenses": {
@@ -357,22 +369,33 @@
           "rent": "Rent",
           "crossover": "Buying cheaper from year {year}",
           "tooltipYear": "Year {year}"
+        },
+        "wealth": {
+          "title": "Wealth over time",
+          "subtitle": "Net worth you accumulate",
+          "buy": "Buy",
+          "rent": "Rent",
+          "crossover": "Buying wealthier from year {year}",
+          "tooltipYear": "Year {year}"
         }
       },
       "tabs": {
         "expenses": "Expenses",
+        "wealth": "Wealth",
         "yearly": "Year-by-year"
       },
       "table": {
         "year": "Year",
         "breakEven": "Break-even",
-        "buyExpense": "Buy spend",
-        "rentExpense": "Rent spend",
-        "buyInvest": "Buy invest",
-        "rentInvest": "Rent invest",
+        "wealthier": "Wealthier",
+        "expense": "Expense",
+        "buyLabel": "Buy",
+        "rentLabel": "Rent",
         "difference": "Yearly Δ",
+        "wealthGap": "Wealth gap",
         "expenses": "Expenses",
         "investment": "Investment",
+        "portfolio": "Portfolio",
         "contribution": "Invested this year",
         "subtotal": "This year",
         "through": "Through year {year}",
@@ -418,6 +441,12 @@
           "recurring": "Operating + utilities",
           "churn": "Moves",
           "total": "Total over {years} years"
+        },
+        "wealthBuy": {
+          "title": "Wealth from buying at year {years}"
+        },
+        "wealthRent": {
+          "title": "Wealth from renting at year {years}"
         },
         "terminal": {
           "title": "Net worth at year {years}",

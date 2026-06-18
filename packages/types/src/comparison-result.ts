@@ -61,8 +61,12 @@ export type ComparisonResult = {
   npvRent: number;
   // First year buying costs less than renting on a yearly basis
   // (buyCashflow < rentCashflow); null if it never does within the horizon.
-  // Expense crossover — not a wealth crossover. `wealthSeries` is second-tier.
+  // Expense crossover — not a wealth crossover.
   breakEvenYear: number | null;
+  // First year buying's net worth overtakes renting's (buyWealth >= rentWealth
+  // in `wealthSeries`); null if it never does within the horizon. Wealth-mode
+  // peer of breakEvenYear.
+  wealthCrossoverYear: number | null;
   series: YearlyCashflow[];
   wealthSeries: YearlyWealth[];
   investmentSeries: InvestmentSeriesEntry[];

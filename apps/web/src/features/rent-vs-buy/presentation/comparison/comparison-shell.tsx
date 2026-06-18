@@ -10,6 +10,7 @@ import { RentSide } from '../inputs/sides/rent-side';
 import { AdvancedToggle } from '../inputs/advanced-toggle';
 import { AdvancedDefaultsSync } from '../inputs/advanced-defaults-sync';
 import { HorizonField } from '../inputs/simple/horizon-field';
+import { SharedMacroSection } from '../inputs/shared-macro-section';
 import { ResultsPanel } from '../results/results-panel';
 import { ComparisonLayout } from './comparison-layout';
 import { PresetBar } from './preset-bar';
@@ -45,6 +46,7 @@ export function ComparisonShell({ initialReferenceData }: ComparisonShellProps) 
               <div className="sm:max-w-xs">
                 <HorizonField />
               </div>
+              <SharedMacroSection referenceData={referenceData} />
             </section>
             <div className="grid gap-6">
               <BuySide referenceData={referenceData} onMunicipalityChange={handleMunicipalityChange} />
