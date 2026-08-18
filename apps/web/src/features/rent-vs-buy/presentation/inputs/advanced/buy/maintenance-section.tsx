@@ -7,7 +7,7 @@ import { AdvancedSection } from '../advanced-section';
 import { CurrencyField } from '../field/currency-field';
 import { IntegerField } from '../field/integer-field';
 import { BuildingAgeField } from './building-age-field';
-import { dwellingClassFor } from '../../../engine-input/defaults';
+import { dwellingClassFor } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import type { InputsFormValues } from '../../form-shape';
 
 interface BuyMaintenanceSectionProps {

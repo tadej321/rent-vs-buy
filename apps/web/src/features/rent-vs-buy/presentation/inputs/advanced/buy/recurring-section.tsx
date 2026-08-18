@@ -10,7 +10,7 @@ import {
   STATIC_DEFAULTS,
   nuszPointValueDefault,
   nuszPointsPerM2Default,
-} from '../../../engine-input/defaults';
+} from '@/features/rent-vs-buy/application/engine-input/defaults';
 import type { InputsFormValues } from '../../form-shape';
 
 interface BuyRecurringSectionProps {

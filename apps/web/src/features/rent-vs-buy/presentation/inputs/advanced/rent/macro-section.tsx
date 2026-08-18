@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import type { ReferenceData } from '@rent-vs-buy/types';
 import { AdvancedSection } from '../advanced-section';
 import { PercentField } from '../field/percent-field';
-import { rentIndexationDefault } from '../../../engine-input/defaults';
+import { rentIndexationDefault } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 interface RentMacroSectionProps {
   referenceData: ReferenceData;

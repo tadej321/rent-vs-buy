@@ -5,7 +5,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import type { ReferenceData } from '@rent-vs-buy/types';
 import { AnimatedCollapse } from '@/shared/ui/animated-collapse';
 import { PercentField } from './advanced/field/percent-field';
-import { STATIC_DEFAULTS } from '../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import type { InputsFormValues } from './form-shape';
 
 // CPI and the discount rate are comparison-level assumptions: one value each,

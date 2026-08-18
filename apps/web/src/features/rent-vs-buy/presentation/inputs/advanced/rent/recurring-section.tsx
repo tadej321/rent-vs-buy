@@ -5,7 +5,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import type { FurnishedStatus } from '@rent-vs-buy/types';
 import { AdvancedSection } from '../advanced-section';
 import { CurrencyField } from '../field/currency-field';
-import { STATIC_DEFAULTS } from '../../../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import type { InputsFormValues } from '../../form-shape';

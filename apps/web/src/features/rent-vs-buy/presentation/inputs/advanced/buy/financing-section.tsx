@@ -9,7 +9,7 @@ import { PercentField } from '../field/percent-field';
 import { CurrencyField } from '../field/currency-field';
 import { BooleanField } from '../field/boolean-field';
 import { DownPaymentField } from '../../simple/down-payment-field';
-import { STATIC_DEFAULTS } from '../../../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import type { InputsFormValues } from '../../form-shape';

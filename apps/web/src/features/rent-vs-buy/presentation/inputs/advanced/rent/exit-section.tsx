@@ -5,7 +5,7 @@ import { AdvancedSection } from '../advanced-section';
 import { PercentField } from '../field/percent-field';
 import { CurrencyField } from '../field/currency-field';
 import { IntegerField } from '../field/integer-field';
-import { STATIC_DEFAULTS } from '../../../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 export function RentExitSection() {
   const t = useTranslations('compare.inputs.advanced.exit');

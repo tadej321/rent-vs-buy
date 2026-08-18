@@ -9,7 +9,7 @@ import {
   nuszPointValueDefault,
   nuszPointsPerM2Default,
   rentIndexationDefault,
-} from '../engine-input/defaults';
+} from '@/features/rent-vs-buy/application/engine-input/defaults';
 import type { InputsFormValues } from './form-shape';
 
 // Advanced fields are pre-filled with concrete reference-data defaults rather

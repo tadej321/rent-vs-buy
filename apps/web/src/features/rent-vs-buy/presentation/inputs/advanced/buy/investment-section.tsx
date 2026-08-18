@@ -5,7 +5,7 @@ import type { ReferenceData } from '@rent-vs-buy/types';
 import { AdvancedSection } from '../advanced-section';
 import { PercentField } from '../field/percent-field';
 import { CurrencyField } from '../field/currency-field';
-import { STATIC_DEFAULTS } from '../../../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 interface BuyInvestmentSectionProps {
   referenceData: ReferenceData;

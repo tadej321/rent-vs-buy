@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
 import { Label } from '@/shared/ui/label';
 import { Slider } from '@/shared/ui/slider';
-import { STATIC_DEFAULTS, isNewBuildType, resaleVariantOf } from '../../../engine-input/defaults';
+import { STATIC_DEFAULTS, isNewBuildType, resaleVariantOf } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import type { InputsFormValues } from '../../form-shape';
 
 const MIN_AGE = 0;

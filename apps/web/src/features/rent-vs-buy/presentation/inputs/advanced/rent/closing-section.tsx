@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { AdvancedSection } from '../advanced-section';
 import { CurrencyField } from '../field/currency-field';
 import { IntegerField } from '../field/integer-field';
-import { STATIC_DEFAULTS } from '../../../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 export function RentClosingSection() {
   const t = useTranslations('compare.inputs.advanced.closing');

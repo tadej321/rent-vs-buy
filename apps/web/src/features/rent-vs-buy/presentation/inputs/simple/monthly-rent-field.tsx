@@ -6,7 +6,7 @@ import type { ReferenceData } from '@rent-vs-buy/types';
 import { Label } from '@/shared/ui/label';
 import { Input } from '@/shared/ui/input';
 import type { InputsFormValues } from '../form-shape';
-import { STATIC_DEFAULTS, medianRentPerM2Default, rentalPropertyTypeFor } from '../../engine-input/defaults';
+import { STATIC_DEFAULTS, medianRentPerM2Default, rentalPropertyTypeFor } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 interface MonthlyRentFieldProps {
   referenceData: ReferenceData;

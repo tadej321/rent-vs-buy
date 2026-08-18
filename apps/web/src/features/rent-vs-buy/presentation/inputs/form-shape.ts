@@ -1,6 +1,6 @@
 import type { PropertyType, MortgageRateType, FurnishedStatus } from '@rent-vs-buy/types';
-import type { ScenarioInputs } from '../engine-input/inputs-schema';
-import { STATIC_DEFAULTS } from '../engine-input/defaults';
+import type { ScenarioInputs } from '@/features/rent-vs-buy/application/engine-input/inputs-schema';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 export interface InputsFormValues {
   // simple

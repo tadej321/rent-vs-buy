@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { PropertyType } from '@rent-vs-buy/types';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
-import { STATIC_DEFAULTS, isNewBuildType } from '../../engine-input/defaults';
+import { STATIC_DEFAULTS, isNewBuildType } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import type { InputsFormValues } from '../form-shape';
 
 const PROPERTY_TYPES: PropertyType[] = ['apartment_resale', 'apartment_new', 'house_resale', 'house_new'];

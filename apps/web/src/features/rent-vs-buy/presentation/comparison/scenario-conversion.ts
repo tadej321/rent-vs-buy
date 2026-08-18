@@ -1,9 +1,9 @@
 import type { ComparisonScenario, ReferenceData } from '@rent-vs-buy/types';
 import type { InputsFormValues } from '../inputs/form-shape';
-import { buildBuyParameters } from '../engine-input/build-buy-parameters';
-import { buildRentParameters } from '../engine-input/build-rent-parameters';
+import { buildBuyParameters } from '@/features/rent-vs-buy/application/engine-input/build-buy-parameters';
+import { buildRentParameters } from '@/features/rent-vs-buy/application/engine-input/build-rent-parameters';
 import { buildFormDefaults, formToInputs } from '../inputs/form-shape';
-import { STATIC_DEFAULTS } from '../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 
 const fracToPct = (frac: number): number => frac * 100;
 const pctToFrac = (pct: number): number => pct / 100;

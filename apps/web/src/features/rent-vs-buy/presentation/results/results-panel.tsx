@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { ReferenceData } from '@rent-vs-buy/types';
 import { formToInputs, type InputsFormValues } from '../inputs/form-shape';
-import { STATIC_DEFAULTS } from '../engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import { useComparisonResult } from '../comparison/use-comparison-result';
 import { VerdictHero } from './verdict-hero';
 import { TotalsCards } from './totals-cards';

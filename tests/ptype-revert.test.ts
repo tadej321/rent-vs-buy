@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildBuyParameters } from '../apps/web/src/features/rent-vs-buy/presentation/engine-input/build-buy-parameters';
-import { buildRentParameters } from '../apps/web/src/features/rent-vs-buy/presentation/engine-input/build-rent-parameters';
+import { buildBuyParameters } from '@/features/rent-vs-buy/application/engine-input/build-buy-parameters';
+import { buildRentParameters } from '@/features/rent-vs-buy/application/engine-input/build-rent-parameters';
 import { runComparison } from '../apps/web/src/features/rent-vs-buy/application/run-comparison';
-import { STATIC_DEFAULTS } from '../apps/web/src/features/rent-vs-buy/presentation/engine-input/defaults';
+import { STATIC_DEFAULTS } from '@/features/rent-vs-buy/application/engine-input/defaults';
 import { REFERENCE_DATA_FIXTURE } from './reference-data-fixture';
-import type { ScenarioInputs } from '../apps/web/src/features/rent-vs-buy/presentation/engine-input/inputs-schema';
+import type { ScenarioInputs } from '@/features/rent-vs-buy/application/engine-input/inputs-schema';
 
 function run(bpt: ScenarioInputs['bpt']) {
   const inputs: ScenarioInputs = { bpt } as ScenarioInputs;
