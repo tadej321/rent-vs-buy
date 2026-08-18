@@ -501,5 +501,50 @@
   },
   "common": {
     "close": "Zapri"
+  },
+  "home": {
+    "frame": {
+      "title": "Najem ali nakup?",
+      "subtitle": "Stanovanjski kalkulator za Slovenijo",
+      "openCalculator": "Odpri kalkulator"
+    },
+    "map": {
+      "regionsTitle": "Slovenija · {count} regij",
+      "regionsSub": "Premaknite kazalec nad regijo za rezultat · kliknite za podrobnosti",
+      "muniTitle": "{region} · {count} občin",
+      "muniSub": "Premaknite kazalec nad občino za rezultat · kliknite za zaklep",
+      "back": "Nazaj na regije",
+      "loading": "Nalagam zemljevid…",
+      "error": "Zemljevida ni bilo mogoče naložiti."
+    },
+    "legend": {
+      "buyWins": "Nakup zmaga",
+      "rentWins": "Najem zmaga",
+      "noData": "Ni lokalnih podatkov",
+      "modeExp": "Pogled: Stroški (zmaga najnižja {years}-letna poraba)",
+      "modeWealth": "Pogled: Premoženje (zmaga najvišje neto premoženje v letu {years})"
+    },
+    "rail": {
+      "breadcrumbRoot": "Slovenija",
+      "region": "Regija",
+      "municipality": "Občina",
+      "eyebrow": "Vaš {years}-letni obet",
+      "emptyTitle": "Izberite kraj na zemljevidu",
+      "emptyBody": "Premaknite kazalec nad regijo — ali se poglobite v njene občine — za predogled, kdo se po {years} letih bolje odreže. Kliknite občino za zaklep.",
+      "expBuy": "Nakup je <amount></amount> cenejši v {years} letih",
+      "expRent": "Najem je <amount></amount> cenejši v {years} letih",
+      "wealthBuy": "Z nakupom ste v letu {years} bogatejši za <amount></amount>",
+      "wealthRent": "Z najemom ste v letu {years} bogatejši za <amount></amount>",
+      "saves": "Prihrani {amount}",
+      "moreNetWorth": "+{amount} premoženja",
+      "horizon": "{years}-letno obdobje",
+      "locked": "Zaklenjeno",
+      "regionAverage": "Povprečje {count} občin",
+      "buying": "Nakup",
+      "renting": "Najem",
+      "capExp": "porabljeno v {years} letih",
+      "capWealth": "neto premoženje v letu {years}",
+      "cta": "Poglej celoten izračun"
+    }
   }
 }

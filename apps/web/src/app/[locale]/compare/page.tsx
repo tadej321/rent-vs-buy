@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { setRequestLocale } from 'next-intl/server';
 import { getReferenceData } from '@/server/reference-data';
 import { ComparisonShell } from '@/features/rent-vs-buy/presentation/comparison/comparison-shell';
@@ -15,7 +16,13 @@ export default async function ComparePage({ params }: Props) {
 
   return (
     <ComparePageFrame>
-      <ComparisonShell initialReferenceData={referenceData} />
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-[1440px] px-4 py-10 text-sm text-muted-foreground lg:px-8">…</div>
+        }
+      >
+        <ComparisonShell initialReferenceData={referenceData} />
+      </Suspense>
     </ComparePageFrame>
   );
 }

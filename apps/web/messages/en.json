@@ -501,5 +501,50 @@
   },
   "common": {
     "close": "Close"
+  },
+  "home": {
+    "frame": {
+      "title": "Rent or buy?",
+      "subtitle": "Slovenia housing calculator",
+      "openCalculator": "Open calculator"
+    },
+    "map": {
+      "regionsTitle": "Slovenia · {count} regions",
+      "regionsSub": "Hover a region for its result · click to drill in",
+      "muniTitle": "{region} · {count} municipalities",
+      "muniSub": "Hover a municipality for its result · click to lock",
+      "back": "Back to regions",
+      "loading": "Loading map…",
+      "error": "Couldn’t load the map."
+    },
+    "legend": {
+      "buyWins": "Buying wins",
+      "rentWins": "Renting wins",
+      "noData": "No local data",
+      "modeExp": "Mode: Expenses (lowest {years}-year spend wins)",
+      "modeWealth": "Mode: Wealth (highest net worth at year {years} wins)"
+    },
+    "rail": {
+      "breadcrumbRoot": "Slovenia",
+      "region": "Region",
+      "municipality": "Municipality",
+      "eyebrow": "Your {years}-year outlook",
+      "emptyTitle": "Pick a place on the map",
+      "emptyBody": "Hover a region — or drill into its municipalities — to preview who comes out ahead after {years} years. Click a municipality to lock it.",
+      "expBuy": "Buying is <amount></amount> cheaper over {years} years",
+      "expRent": "Renting is <amount></amount> cheaper over {years} years",
+      "wealthBuy": "Buying leaves you <amount></amount> wealthier at year {years}",
+      "wealthRent": "Renting leaves you <amount></amount> wealthier at year {years}",
+      "saves": "Saves {amount}",
+      "moreNetWorth": "+{amount} net worth",
+      "horizon": "{years}-year horizon",
+      "locked": "Locked",
+      "regionAverage": "Average across {count} municipalities",
+      "buying": "Buying",
+      "renting": "Renting",
+      "capExp": "spent over {years} years",
+      "capWealth": "net worth at year {years}",
+      "cta": "View full calculation"
+    }
   }
 }

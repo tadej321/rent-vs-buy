@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { ReferenceData } from '@rent-vs-buy/types';
 import { formToInputs, type InputsFormValues } from '../inputs/form-shape';
@@ -27,7 +28,8 @@ export function ResultsPanel({ referenceData }: ResultsPanelProps) {
   const inputs = useMemo(() => formToInputs(values), [values]);
   const result = useComparisonResult(inputs, referenceData);
   const horizonYears = inputs.h ?? STATIC_DEFAULTS.holdingPeriodYears;
-  const [frame, setFrame] = useState<ResultsFrame>('costs');
+  const searchParams = useSearchParams();
+  const [frame, setFrame] = useState<ResultsFrame>(searchParams.get('view') === 'wealth' ? 'wealth' : 'costs');
 
   return (
     <div className="space-y-6">

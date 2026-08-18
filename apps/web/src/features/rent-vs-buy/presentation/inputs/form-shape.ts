@@ -222,3 +222,79 @@ export function formToInputs(values: InputsFormValues): ScenarioInputs {
   };
   return out;
 }
+
+// Inverse of formToInputs: overlay the URL-present scenario inputs onto resolved
+// form defaults. A field is taken from the URL only when its compact key is set;
+// otherwise the base default is kept. Used to hydrate the compare form from a
+// deep-link (e.g. the homepage "View full calculation" CTA).
+export function inputsToFormValues(inputs: ScenarioInputs, base: InputsFormValues): InputsFormValues {
+  return {
+    ...base,
+    purchasePrice: inputs.p ?? base.purchasePrice,
+    monthlyRentBase: inputs.r ?? base.monthlyRentBase,
+    holdingPeriodYears: inputs.h ?? base.holdingPeriodYears,
+    buyMunicipalityId: inputs.bm ?? base.buyMunicipalityId,
+    rentMunicipalityId: inputs.rm ?? base.rentMunicipalityId,
+    buyUsableArea: inputs.bua ?? base.buyUsableArea,
+    rentUsableArea: inputs.rua ?? base.rentUsableArea,
+    buyPropertyType: inputs.bpt ?? base.buyPropertyType,
+    rentPropertyType: inputs.rpt ?? base.rentPropertyType,
+    downPaymentPct: inputs.dp ?? base.downPaymentPct,
+    isPrimaryResidence: inputs.pr ?? base.isPrimaryResidence,
+    buyAdvanced: inputs.badv ?? base.buyAdvanced,
+    rentAdvanced: inputs.radv ?? base.rentAdvanced,
+    compareVisible: inputs.c ?? base.compareVisible,
+
+    loanTermYears: inputs.lt ?? base.loanTermYears,
+    mortgageRate: inputs.mr ?? base.mortgageRate,
+    mortgageRateType: inputs.mrt ?? base.mortgageRateType,
+    loanOriginationFeePct: inputs.lof ?? base.loanOriginationFeePct,
+    mortgageInsuranceMonthly: inputs.mim ?? base.mortgageInsuranceMonthly,
+    financeDownPayment: inputs.fdp ?? base.financeDownPayment,
+
+    agentCommissionBuyPct: inputs.acb ?? base.agentCommissionBuyPct,
+    appraisalFee: inputs.af ?? base.appraisalFee,
+    legalFees: inputs.lf ?? base.legalFees,
+    notaryFee: inputs.nf ?? base.notaryFee,
+    landRegistryFee: inputs.lrf ?? base.landRegistryFee,
+    initialFurnishing: inputs.if_ ?? base.initialFurnishing,
+    securityDepositMonths: inputs.sd ?? base.securityDepositMonths,
+    agencyFeeTenantMonths: inputs.afe ?? base.agencyFeeTenantMonths,
+    moveInOneTimeCosts: inputs.mio ?? base.moveInOneTimeCosts,
+    furnishingsInitial: inputs.fi ?? base.furnishingsInitial,
+
+    homeInsurancePct: inputs.hi ?? base.homeInsurancePct,
+    maintenanceRatePerM2New: inputs.mrn ?? base.maintenanceRatePerM2New,
+    maintenanceRatePerM2Aged: inputs.mra ?? base.maintenanceRatePerM2Aged,
+    maintenanceAgeCapYears: inputs.mac ?? base.maintenanceAgeCapYears,
+    monthlyUtilities: inputs.mu ?? base.monthlyUtilities,
+    upravnikMonthlyFee: inputs.upr ?? base.upravnikMonthlyFee,
+    nuszPointValueEurPerPoint: inputs.npv ?? base.nuszPointValueEurPerPoint,
+    nuszPointsPerM2: inputs.npm ?? base.nuszPointsPerM2,
+    buildingAge: inputs.ba ?? base.buildingAge,
+    furnished: inputs.fu ?? base.furnished,
+    monthlyOperatingCosts: inputs.moc ?? base.monthlyOperatingCosts,
+    monthlyIndividualUtilities: inputs.miu ?? base.monthlyIndividualUtilities,
+    annualMinorMaintenance: inputs.amm ?? base.annualMinorMaintenance,
+
+    agentCommissionSellPct: inputs.acs ?? base.agentCommissionSellPct,
+    earlyRepaymentFeePct: inputs.erf ?? base.earlyRepaymentFeePct,
+    saleNotaryAndRegistryFee: inputs.snr ?? base.saleNotaryAndRegistryFee,
+    assumedMoveFrequencyYears: inputs.mfy ?? base.assumedMoveFrequencyYears,
+    movingCostPerMove: inputs.mcp ?? base.movingCostPerMove,
+    expectedDamageDeductionPct: inputs.edd ?? base.expectedDamageDeductionPct,
+
+    appreciationRate: inputs.apr ?? base.appreciationRate,
+    inflationCpi: inputs.cpi ?? base.inflationCpi,
+    nuszPointValueGrowthRate: inputs.npg ?? base.nuszPointValueGrowthRate,
+    discountRate: inputs.dr ?? base.discountRate,
+    rentIndexation: inputs.ri ?? base.rentIndexation,
+
+    buyInvestmentReturnRate: inputs.birr ?? base.buyInvestmentReturnRate,
+    buyMinimumYearlyInvestment: inputs.bay ?? base.buyMinimumYearlyInvestment,
+
+    rentInvestmentReturnRate: inputs.rirr ?? base.rentInvestmentReturnRate,
+    rentInvestDownPayment: inputs.ridp ?? base.rentInvestDownPayment,
+    rentMinimumYearlyInvestment: inputs.ray ?? base.rentMinimumYearlyInvestment,
+  };
+}

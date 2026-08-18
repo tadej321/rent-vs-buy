@@ -1,9 +1,11 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { FormProvider, useForm } from 'react-hook-form';
 import type { ReferenceData } from '@rent-vs-buy/types';
-import type { InputsFormValues } from '../inputs/form-shape';
+import { scenarioInputsSchema } from '@/features/rent-vs-buy/application/engine-input/inputs-schema';
+import { inputsToFormValues, type InputsFormValues } from '../inputs/form-shape';
 import { buildResolvedFormDefaults } from './scenario-conversion';
 import { BuySide } from '../inputs/sides/buy-side';
 import { RentSide } from '../inputs/sides/rent-side';
@@ -21,7 +23,14 @@ interface ComparisonShellProps {
 
 export function ComparisonShell({ initialReferenceData }: ComparisonShellProps) {
   const [referenceData, setReferenceData] = useState<ReferenceData>(initialReferenceData);
-  const defaultValues = useMemo(() => buildResolvedFormDefaults(initialReferenceData), [initialReferenceData]);
+  const searchParams = useSearchParams();
+  // Hydrate the form from URL search params (deep-link), falling back to resolved
+  // reference-data defaults. Read once for the initial form state.
+  const defaultValues = useMemo(() => {
+    const base = buildResolvedFormDefaults(initialReferenceData);
+    const parsed = scenarioInputsSchema.safeParse(Object.fromEntries(searchParams.entries()));
+    return parsed.success ? inputsToFormValues(parsed.data, base) : base;
+  }, [initialReferenceData, searchParams]);
   const methods = useForm<InputsFormValues>({ defaultValues, mode: 'onChange' });
 
   const handleMunicipalityChange = useCallback(async (municipalityId: string) => {
